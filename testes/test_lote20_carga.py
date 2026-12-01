@@ -131,3 +131,16 @@ def test_erro_de_condicional_reverte(destino_vazio):
     plano,autores=massa_sintetica();plano['casos'][3]['respostas'].update({'2.12':'Não','2.12.1':'Referência fictícia'})
     with pytest.raises(ValueError):carga.carregar(destino_vazio,plano,autores,teste=True)
     with Session(motor) as s:assert s.scalar(select(func.count()).select_from(Registro))==0
+
+
+def test_acesso_demonstrativo_explicito_usa_matricula_sem_senha(destino_vazio):
+    plano,autores=massa_sintetica()
+    carga.carregar(destino_vazio,plano,autores,teste=True,acesso_demonstrativo=True)
+    with Session(motor) as s:
+        contas=list(s.scalars(select(Conta)))
+        assert len(contas)==6 and all(c.ativa for c in contas)
+        assert {c.id for c in contas}=={a['matricula'] for a in autores['autores']}
+        assert all(c.id==s.get(Pessoa,c.pessoa_id).matricula for c in contas)
+        eventos=list(s.scalars(select(EventoAuditoria).where(EventoAuditoria.tipo_evento=='importacao_inventario_form1')))
+        assert len(eventos)==11
+        assert all(e.conteudo['acesso_demonstrativo_por_matricula'] for e in eventos)

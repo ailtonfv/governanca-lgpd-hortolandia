@@ -1,7 +1,7 @@
 """Carga autorizada, transacional, com plano e identidades exclusivamente externos.
 
 Não possui dados embutidos nem cria bancos. A preparação de esquema é explícita.
-Não apresenta, confirma ou encaminha instrumentos. Contas terminam desativadas.
+Não apresenta, confirma ou encaminha instrumentos. Contas terminam desativadas, salvo acesso demonstrativo explicitamente solicitado.
 """
 import argparse
 from datetime import datetime, timezone
@@ -134,7 +134,7 @@ def _permitido(resultado):
     return resultado
 
 
-def carregar(motor, plano, autores, *, teste=False, falhar_apos=None):
+def carregar(motor, plano, autores, *, teste=False, falhar_apos=None, acesso_demonstrativo=False):
     validar_destino(motor, teste=teste)
     pessoas = validar_plano(plano, autores)
     if falhar_apos is not None and not teste:
@@ -175,7 +175,8 @@ def carregar(motor, plano, autores, *, teste=False, falhar_apos=None):
         s.flush()
         ids={}; contas={}
         for chave,p in pessoas.items():
-            pid='PESSOA-INV-'+uuid4().hex[:20]; cid='CONTA-INV-'+uuid4().hex[:20]
+            pid='PESSOA-INV-'+uuid4().hex[:20]
+            cid=p['matricula'] if acesso_demonstrativo else 'CONTA-INV-'+uuid4().hex[:20]
             ids[chave]=pid; contas[chave]=cid
             s.add(Pessoa(id=pid,nome=p['nome'],matricula=p['matricula'],ativa=True))
             s.flush()
@@ -232,11 +233,12 @@ def carregar(motor, plano, autores, *, teste=False, falhar_apos=None):
                         raise ValueError('Resposta do conjunto não preservada.')
             registrar_auditoria(s,'importacao_inventario_form1','sistema','importador_inventario',
                 {'origem':ORIGEM,'registro_id':rid,'caso':n,'autor_fonte_id':ids[autor],
-                 'execucao':run,'apresentado':False,'confirmado':False})
+                 'execucao':run,'apresentado':False,'confirmado':False,
+                 'acesso_demonstrativo_por_matricula':acesso_demonstrativo})
             resultados.append({'caso':n,'registro_id':rid,'codigo':criado['codigo_lgpd']})
             if falhar_apos == n: raise ValueError('Falha simulada para conferir rollback.')
         for conta in s.scalars(select(Conta).where(Conta.id.in_(contas.values()))):
-            conta.ativa=False
+            conta.ativa=bool(acesso_demonstrativo)
         s.flush()
     return resultados
 
@@ -247,12 +249,15 @@ def main():
     parser.add_argument('--autores',type=Path,required=True)
     parser.add_argument('--executar',action='store_true',required=True)
     parser.add_argument('--teste',action='store_true')
+    parser.add_argument('--acesso-demonstrativo',action='store_true',
+                        help='Mantém contas ativas com matrícula como identificador, sem senha; somente demonstração autorizada.')
     args=parser.parse_args()
     plano=ler_restrito(args.plano); autores=ler_restrito(args.autores)
     validar_plano(plano,autores)  # matrículas ausentes recusadas antes de conectar
     from app.banco import motor
-    resultado=carregar(motor,plano,autores,teste=args.teste)
-    print(f'{len(resultado)} Registros salvos. Contas desativadas. Nenhuma apresentação ou confirmação.')
+    resultado=carregar(motor,plano,autores,teste=args.teste,acesso_demonstrativo=args.acesso_demonstrativo)
+    estado='ativas para demonstração' if args.acesso_demonstrativo else 'desativadas'
+    print(f'{len(resultado)} Registros salvos. Contas {estado}. Nenhuma apresentação ou confirmação.')
 
 
 if __name__=='__main__':
