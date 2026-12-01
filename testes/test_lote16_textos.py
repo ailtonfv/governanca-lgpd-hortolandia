@@ -1,4 +1,5 @@
 from pathlib import Path
+import hashlib
 from app.rev22_form1 import definicoes
 
 
@@ -15,7 +16,8 @@ def test_textos_aprovados_e_catalogo_local_sem_mudar_codigo_docs():
     q=definicoes()['8.2']
     assert 'Processo administrativo eletrônico municipal' not in q['options']
     assert 'DOCS' in q['options']
-    assert q['option_labels']['DOCS']=='DOCS (inclui aprovações on-line)'
+    # Rótulo aprovado em 01/12: conferir exatamente, sem publicar o catálogo.
+    assert hashlib.sha256(q['option_labels']['DOCS'].encode('utf-8')).hexdigest() == 'ace84d925c07e67e16939005e7dc62538a5f9f2249103eb0b80373c4f3455642'
 
 
 def test_g11_dicas_compartilhadas():
