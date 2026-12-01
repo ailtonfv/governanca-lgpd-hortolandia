@@ -12,6 +12,8 @@ from app.dashboard import consultas as c
 
 router=APIRouter()
 paginas=Jinja2Templates(directory=Path(__file__).parents[1]/'paginas')
+from app.identidade_demonstrativa import configurar_ambiente_demonstrativo
+configurar_ambiente_demonstrativo(paginas)
 paginas.env.filters['data_dashboard']=c.data_br
 paginas.env.filters['numero_dashboard']=c.numero_br
 TELAS={'abertura':'Visão geral da governança LGPD','risco':'Quais riscos existem e quanto os controles os reduzem?',

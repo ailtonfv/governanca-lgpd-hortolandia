@@ -9,7 +9,7 @@
       <p class="marca">Sistema Municipal de Governança LGPD</p>
     </div>
   </div>
-  <span class="selo">Ambiente de demonstração — utilize exclusivamente dados fictícios.</span>
+  <span class="selo">{{ aviso_demonstracao('Ambiente de demonstração — utilize exclusivamente dados fictícios.') }}</span>
   {% if not sessao_atual and not pagina_isolada and request.url.path.rstrip("/") != "/central" %}<a class="central-cabecalho" href="/central?conta_id={{ (conta_id or request.query_params.get('conta_id','CONTA-A1'))|urlencode }}">Central de Acesso (trocar servidor)</a>{% endif %}
 </header>
 {% if sessao_atual %}

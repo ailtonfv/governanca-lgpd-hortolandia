@@ -6,6 +6,8 @@ from starlette.exceptions import HTTPException
 from fastapi.exceptions import RequestValidationError
 
 paginas = Jinja2Templates(directory=Path(__file__).parent/'paginas')
+from app.identidade_demonstrativa import configurar_ambiente_demonstrativo
+configurar_ambiente_demonstrativo(paginas)
 
 
 def instalar(app):

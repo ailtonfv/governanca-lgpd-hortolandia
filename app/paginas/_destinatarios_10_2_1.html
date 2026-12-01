@@ -1,7 +1,7 @@
 {% set itens = registro.form1_integral.rascunho.destinatarios_10_2_1 %}
 <div class="colecao-destinatarios" aria-labelledby="titulo-destinatarios-10-2-1">
   <h4 id="titulo-destinatarios-10-2-1">Destinatários identificados — 10.2.1</h4>
-  <p class="ajuda">Use somente dados institucionais fictícios nesta demonstração. Não informe nomes de cidadãos, contatos pessoais ou protocolos individuais.</p>
+  <p class="ajuda">Use somente dados institucionais{{ '' if dados_reais_demonstracao() else ' fictícios' }} nesta demonstração. Não informe nomes de cidadãos, contatos pessoais ou protocolos individuais.</p>
   <p class="ajuda">Selecione a categoria em 10.2 e preencha o destinatário aqui. Salvar ao final do bloco também guarda os destinatários preenchidos e as demais alterações desta página. Para incluir mais um destinatário, use “Salvar e incluir este destinatário”; depois abra novamente “Adicionar destinatário”.</p>
   <p class="ajuda">Alterações e remoções também salvam as respostas pendentes antes de continuar. Se uma etapa falhar, as gravações já confirmadas permanecem salvas e o restante fica nesta página para correção. Salvar não solicita conferência nem submete o FORM 1.</p>
   <noscript><p class="aviso-leitura">Ative JavaScript para o salvamento coordenado deste bloco. Sem ele, não envie alterações de destinatários junto com respostas ainda não salvas.</p></noscript>

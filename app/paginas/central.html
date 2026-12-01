@@ -88,7 +88,7 @@
       {% endif %}
     </div>
     <section class="identidade-demonstrativa">
-      <h3 id="escolher-servidor">Trocar servidor fictício</h3>
+      <h3 id="escolher-servidor">Trocar servidor{{ '' if dados_reais_demonstracao() else ' fictício' }}</h3>
       {% if request.query_params.get("troca") == "1" %}<p class="mensagem mensagem-sucesso" role="status">Agora você está como: {{ dict(usuarios_demonstracao).get(conta_id) }}</p>{% endif %}
       <form action="{{ url_for('central') }}" method="get">
         <label for="conta_id">Selecionar servidor por matrícula</label>
@@ -97,7 +97,7 @@
           <option value="{{ id }}" {% if conta_id == id %}selected{% endif %}>{{ nome }}</option>
           {% endfor %}
         </select> <button class="botao-primario" type="submit">Entrar como este servidor</button>
-        <p class="ajuda">Este ambiente de demonstração não solicita senha. A troca de servidor fictício é exclusiva da demonstração. Ao voltar a uma aba antiga, confira o servidor em sessão.</p>
+        <p class="ajuda">Este ambiente de demonstração não solicita senha. A troca de servidor{{ '' if dados_reais_demonstracao() else ' fictício' }} é exclusiva da demonstração. Ao voltar a uma aba antiga, confira o servidor em sessão.</p>
 
       </form>
     </section>

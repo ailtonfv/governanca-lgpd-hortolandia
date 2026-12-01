@@ -94,6 +94,6 @@
 {% else %}{{ vazio('destinatários declarados') }}{% endif %}
 {% endif %}
 {% endif %}
-<footer class="dash-rodape">Situação em {{ agora|data_dashboard }} · dados fictícios de demonstração</footer>
+<footer class="dash-rodape">Situação em {{ agora|data_dashboard }} · {{ aviso_demonstracao('dados fictícios de demonstração') }}</footer>
 </div><script defer src="{{ url_for('estaticos',path='/dashboard.js') }}"></script>
 {% endblock %}

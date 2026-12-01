@@ -1,13 +1,32 @@
 """Formatação exclusiva da demonstração; nunca altera Pessoa ou eventos."""
+import os
 import re
 from jinja2 import pass_context
 from markupsafe import Markup
+
+
+def dados_reais_demonstracao():
+    """Somente apresentação; usa o nome da base já configurado no ambiente."""
+    return os.getenv('BANCO_NOME') == 'lgpd_demo_1512'
+
+
+def aviso_demonstracao(padrao='Ambiente de demonstração — utilize exclusivamente dados fictícios.'):
+    if dados_reais_demonstracao():
+        return 'Demonstração com dados reais de processos da Prefeitura. Nenhum dado de munícipe.'
+    return padrao
+
+
+def configurar_ambiente_demonstrativo(paginas):
+    paginas.env.globals['dados_reais_demonstracao'] = dados_reais_demonstracao
+    paginas.env.globals['aviso_demonstracao'] = aviso_demonstracao
 
 
 def identidade_demonstrativa(nome):
     if not nome:
         return nome
     texto = str(nome).strip()
+    if dados_reais_demonstracao():
+        return re.sub(r"\s*\(fict[ií]ci[oa]\)$", "", texto, flags=re.I).strip()
     return texto if re.search(r'\(fict[ií]ci[oa]\)', texto, re.I) else texto + ' (fictício)'
 
 
@@ -53,6 +72,7 @@ def papel_principal_forms34(papeis):
 
 
 def configurar_identidade(paginas):
+    configurar_ambiente_demonstrativo(paginas)
     from app.identificacao_registro import identificar
     paginas.env.globals['identificar_registro']=identificar
     paginas.env.globals['sessao_cabecalho'] = sessao_cabecalho

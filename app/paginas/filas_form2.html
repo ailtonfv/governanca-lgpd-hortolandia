@@ -9,7 +9,7 @@
 {% include '_links_cartilha.html' %}
 <p>A participação ocorre pela fila da unidade executora, conforme habilitação e atribuição autorizadas.</p>
 {{ faixa_ato(mensagem_atribuicao, ato_registrado) }}
-<p>{{ pessoa.nome|identidade_demonstrativa }} · Demonstração com dados fictícios.</p>
+<p>{{ pessoa.nome|identidade_demonstrativa }} · {{ aviso_demonstracao('Demonstração com dados fictícios.') }}</p>
 <div class="acoes-fila-form2"><a class="botao-link-secundario" href="/central?conta_id={{ conta_id|urlencode }}">Voltar à Central de Acesso</a></div>
 {% if not dpo and (cartoes or (not gerenciaveis and not apenas_dpo)) %}{% if pode_encaminhar and not participacoes %}<h2>Pedidos do AAL à sua Secretaria</h2><p>Aqui aparecem os Registros em análise no FORM 2 para os quais o AAL pode pedir complementação ao FORM 1.</p>{% else %}<h2>Participações da sua unidade</h2>{% endif %}
 {% for c in cartoes %}

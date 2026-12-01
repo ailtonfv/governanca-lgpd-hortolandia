@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="/estaticos/forms34.css?v=20261119-12d"><h1>Riscos e providências</h1>
 <p>Servidor em sessão: <strong>{{ pessoa.nome|identidade_demonstrativa }}</strong></p>
 <form method="get"><input type="hidden" name="conta_id" value="{{ conta_id }}">{% if filtro_form %}<input type="hidden" name="form" value="{{ filtro_form }}">{% endif %}<label>Tema<select name="tema"><option value="">Todos os temas</option>{% for t in temas %}<option value="{{ t.codigo }}" {% if tema==t.codigo %}selected{% endif %}>{{ t.codigo }} · {{ t.nome }}</option>{% endfor %}</select></label><button type="submit">Filtrar</button></form>
-<p class="aviso-dados">Demonstração com dados fictícios. Competências e metodologia: proposta em deliberação. Não equivale a homologação.</p>
+<p class="aviso-dados">{{ aviso_demonstracao('Demonstração com dados fictícios.') }} Competências e metodologia: proposta em deliberação. Não equivale a homologação.</p>
 <nav><a href="/forms34?conta_id={{ conta_id|urlencode }}">Todos</a> · <a href="/forms34?conta_id={{ conta_id|urlencode }}&form=3">Riscos (FORM 3)</a> · <a href="/forms34?conta_id={{ conta_id|urlencode }}&form=4">Providências (FORM 4)</a></nav>{% if gabinete and not objetos|selectattr("pendente")|list %}<p>Nenhuma decisão aguardando o Gabinete</p>{% endif %}
 {% set tarefas = objetos|selectattr('pendente')|list %}
 {% set concluidos = objetos|selectattr('concluido')|list %}

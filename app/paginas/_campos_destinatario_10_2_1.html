@@ -29,7 +29,7 @@
 <summary>Identificação externa e informações complementares — conforme categoria e modo</summary>
 <p class="ajuda">Destinatário externo identificado: identificação e instrumento; entidades parceiras ou contratadas também possuem CNPJ na pré-validação. Requisição eventual: classe do órgão e hipótese da requisição, sem inventar destinatário nominal. Público em geral: meio de publicação. Outro: identificação e natureza. Não determinável: justificativa. Os valores já informados são preservados, mesmo com esta seção recolhida.</p>
 {% for campo, rotulo in [
-  ('identificacao','Identificação institucional do destinatário'),('cnpj','CNPJ da entidade (somente dado fictício nesta demonstração)'),
+  ('identificacao','Identificação institucional do destinatário'),('cnpj',('CNPJ da entidade' if dados_reais_demonstracao() else 'CNPJ da entidade (somente dado fictício nesta demonstração)')),
   ('classe_orgao_requisitante','Classe do órgão requisitante'),('hipotese_requisicao','Hipótese da requisição eventual'),
   ('meio_publicacao','Meio de publicação'),('natureza_destinatario','Natureza do destinatário')
 ] %}<label>{{ rotulo }}<input name="destinatario__{{ campo }}" id="{{ prefixo_destinatario }}{{ campo }}" maxlength="500" value="{{ destinatario.get(campo, '') }}"></label>{% endfor %}
