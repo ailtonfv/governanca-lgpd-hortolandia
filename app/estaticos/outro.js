@@ -3,7 +3,7 @@
  const wrappers=()=>document.querySelectorAll('[data-outro-origem]');
  function update(){wrappers().forEach(w=>{const form=w.closest('form');if(!form)return;
   let opts=w.dataset.outroOpcoes?JSON.parse(w.dataset.outroOpcoes):null;
-  if(!opts){const controls=[...form.querySelectorAll('input,select')].filter(x=>x.name===w.dataset.outroOrigem);opts=controls.flatMap(x=>x.tagName==='SELECT'?[...x.options].map(o=>o.value):[x.value]).filter(v=>/^outr[oa]s?\b/i.test(v));if(!opts.length)return;}
+  if(!opts){const controls=[...form.querySelectorAll('input,select')].filter(x=>x.name===w.dataset.outroOrigem);opts=controls.flatMap(x=>x.tagName==='SELECT'?[...x.options].map(o=>o.value):[x.value]).filter(v=>/^outr[oa]s?\b/i.test(v));}
   const active=selected(form,w.dataset.outroOrigem).some(v=>opts.includes(v)),input=w.querySelector('input,textarea');w.hidden=!active;input.required=active&&w.hasAttribute('data-outro-form1');
   if(active&&w.hasAttribute('data-outro-form1')){w.childNodes[0].textContent='Qual?';input.maxLength=200;}
  });}
