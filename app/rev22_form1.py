@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 from uuid import uuid4
 import json
+import re
 
 VERSAO = 'F1-C3-REV22-CANDIDATA-v1'
 LACRE = '1b3562e336717d0eac89f141c89377c359e9de5ae0d2fac81d73f79e2090fbb5'
@@ -305,6 +306,10 @@ def orientacao_sem_marcadores(texto):
     """A orientação é texto, não uma segunda representação de controles."""
     linhas=[]
     for linha in (texto or '').splitlines():
+        if '☐' in linha:
+            prefixo = linha.split('☐', 1)[0].strip()
+            if prefixo and prefixo not in ('Alternativas:', 'Opções:'): linhas.append(prefixo)
+            continue
         if '○' not in linha:
             linhas.append(linha)
             continue
@@ -313,4 +318,4 @@ def orientacao_sem_marcadores(texto):
         alternativas=[p for p in partes[1:] if p]
         lista=', '.join(alternativas[:-1])+' ou '+alternativas[-1] if len(alternativas)>1 else ''.join(alternativas)
         linhas.append((prefixo+' ' if prefixo else 'Alternativas: ')+lista)
-    return '\n'.join(linhas)
+    return re.sub(r'\bSe\s+Sim:\s*$', '', '\n'.join(linhas), flags=re.I).rstrip()
