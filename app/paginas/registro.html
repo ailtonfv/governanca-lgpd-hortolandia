@@ -133,7 +133,7 @@
     <div class="canais-confirmados">
       <strong>Canais declarados na abertura</strong>
       {% if registro.confirmacao_canais is none %}
-      <p class="ajuda">Registro histórico sem declaração verificável de canais. Isso não significa que nenhum canal se aplica.</p>
+      <p class="ajuda">{% if dados_reais_demonstracao() %}Registro importado do Inventário de Dados, sem declaração de canais na abertura.{% else %}Registro histórico sem declaração verificável de canais. Isso não significa que nenhum canal se aplica.{% endif %}</p>
       {% elif registro.confirmacao_canais.situacao == 'informacao_insuficiente' %}
       <p class="ajuda">A informação sobre os canais ainda precisa ser confirmada. Isso não significa que nenhum canal se aplica.</p>
       {% elif registro.confirmacao_canais.canais %}

@@ -106,7 +106,7 @@ def instrucao_para_interface(campo):
 def rotulo_interface(valor):
     """Rotula a identidade na apresentação, sem modificar o cadastro."""
     from app.identidade_demonstrativa import nomes_em_texto
-    return nomes_em_texto(valor)
+    return nomes_em_texto("Serviço" if valor == "Servico" else valor)
 
 
 EVENTOS_SALVAMENTO_BLOCO_FORM1_INTEGRAL = {
@@ -679,7 +679,7 @@ def _resumo_registro(registro, unidade, sessao):
         "id": registro.id,
         "codigo_lgpd": registro.codigo_lgpd,
         "titulo": rotulo_interface(registro.titulo_objeto),
-        "tipo": registro.tipo_objeto.capitalize(),
+        "tipo": rotulo_interface(registro.tipo_objeto.capitalize()),
         "estado": ROTULOS_ESTADO.get(registro.estado_atual, registro.estado_atual),
         "estado_codigo": registro.estado_atual,
         "unidade": unidade.nome,
@@ -762,7 +762,7 @@ def carregar_painel(sessao, conta_id, *, secretaria_id=None):
         proximas_providencias_form1.append({
             "registro_id": registro.id,
             "codigo_lgpd": registro.codigo_lgpd,
-            "tipo": registro.tipo_objeto.capitalize(),
+            "tipo": rotulo_interface(registro.tipo_objeto.capitalize()),
             "titulo": rotulo_interface(registro.titulo_objeto),
             "situacao": (
                 "Não iniciado" if not iniciado_pelo_servidor
@@ -800,7 +800,7 @@ def carregar_painel(sessao, conta_id, *, secretaria_id=None):
         proximas_conferencias_form1.append({
             "registro_id": registro.id,
             "codigo_lgpd": registro.codigo_lgpd,
-            "tipo": registro.tipo_objeto.capitalize(),
+            "tipo": rotulo_interface(registro.tipo_objeto.capitalize()),
             "titulo": rotulo_interface(registro.titulo_objeto),
             "situacao": "FORM 1 aguardando conferência interna",
             "numero_snapshot": snapshot.numero,
