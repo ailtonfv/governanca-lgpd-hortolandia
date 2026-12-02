@@ -92,7 +92,7 @@
       {% if request.query_params.get("troca") == "1" %}<p class="mensagem mensagem-sucesso" role="status">Agora você está como: {{ dict(usuarios_demonstracao).get(conta_id) }}</p>{% endif %}
       <form action="{{ url_for('central') }}" method="get">
         <label for="conta_id">Selecionar servidor por matrícula</label>
-        <input type="hidden" name="troca" value="1"><select id="conta_id" name="conta_id">
+        {% if dados_reais_demonstracao() %}<input type="hidden" name="entrar" value="true">{% endif %}<input type="hidden" name="troca" value="1"><select id="conta_id" name="conta_id">
           {% for id, nome in usuarios_demonstracao %}
           <option value="{{ id }}" {% if conta_id == id %}selected{% endif %}>{{ nome }}</option>
           {% endfor %}

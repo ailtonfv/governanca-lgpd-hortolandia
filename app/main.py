@@ -82,7 +82,7 @@ app.include_router(router_forms34)
 from app.dashboard.rotas import router as router_dashboard
 app.include_router(router_dashboard)
 paginas = Jinja2Templates(directory=PASTA_APP / "paginas")
-from app.identidade_demonstrativa import configurar_identidade
+from app.identidade_demonstrativa import configurar_identidade, dados_reais_demonstracao
 configurar_identidade(paginas)
 paginas.env.filters["rotulo_apresentacao"] = rotulo_apresentacao
 paginas.env.globals["consulta_cartilha_local"] = acesso_local_cartilha
@@ -162,7 +162,7 @@ def inicio(
 
 def _erro_acesso_central(request, *, conta_indisponivel=False):
     titulo, mensagem, status = (
-        ("Conta indisponível", "A conta fictícia não existe ou está inativa.", 404)
+        ("Conta indisponível", ("A conta não existe ou está inativa." if dados_reais_demonstracao() else "A conta fictícia não existe ou está inativa."), 404)
         if conta_indisponivel else
         ("Secretaria indisponível", "Esta identidade não possui vínculo vigente para este contexto.", 403)
     )
@@ -347,7 +347,7 @@ def novo_registro(
         return paginas.TemplateResponse(
             request=request,
             name="erro.html",
-            context={"titulo": "Conta indisponível", "mensagem": "A identidade fictícia não existe ou está inativa."},
+            context={"titulo": "Conta indisponível", "mensagem": ("A identidade não existe ou está inativa." if dados_reais_demonstracao() else "A identidade fictícia não existe ou está inativa.")},
             status_code=404,
         )
     unidades_apa = {unidade["id"]: unidade["nome"] for unidade in opcoes["unidades"]}
@@ -639,7 +639,7 @@ def detalhe_registro(
         return paginas.TemplateResponse(
             request=request,
             name="erro.html",
-            context={"titulo": "Conta indisponível", "mensagem": "A conta fictícia não existe ou está inativa."},
+            context={"titulo": "Conta indisponível", "mensagem": ("A conta não existe ou está inativa." if dados_reais_demonstracao() else "A conta fictícia não existe ou está inativa.")},
             status_code=404,
         )
     if registro is None:
@@ -758,7 +758,7 @@ def questionario_sintetico_legado(
         return paginas.TemplateResponse(
             request=request,
             name="erro.html",
-            context={"titulo": "Conta indisponível", "mensagem": "A conta fictícia não existe ou está inativa."},
+            context={"titulo": "Conta indisponível", "mensagem": ("A conta não existe ou está inativa." if dados_reais_demonstracao() else "A conta fictícia não existe ou está inativa.")},
             status_code=404,
         )
     if registro is None:

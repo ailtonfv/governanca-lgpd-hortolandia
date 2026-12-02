@@ -592,14 +592,22 @@ def usuarios_demonstracao(sessao, conta_atual):
         if d.papel == "responsavel_registro" and d.tipo_apa:
             nome += " " + d.tipo_apa
         papeis.setdefault(d.pessoa_id, set()).add(nome)
+    from app.identidade_demonstrativa import dados_reais_demonstracao, identidade_demonstrativa
+    reais = dados_reais_demonstracao()
+    consulta_contas = select(Conta, Pessoa).join(Pessoa).where(Conta.ativa.is_(True), Pessoa.ativa.is_(True))
+    if not reais:
+        consulta_contas = consulta_contas.where(Pessoa.matricula.like("MAT-FICT-%"))
     usuarios = {}
-    for conta, pessoa in sessao.execute(select(Conta, Pessoa).join(Pessoa).where(
-            Conta.ativa.is_(True), Pessoa.ativa.is_(True), Pessoa.matricula.like("MAT-FICT-%")
-            ).order_by(Pessoa.matricula, Conta.id)):
+    for conta, pessoa in sessao.execute(consulta_contas.order_by(Pessoa.matricula, Conta.id)):
         if pessoa.id=='PESSOA-DEMO34-PREF':continue
         if pessoa.id not in usuarios or conta.id == conta_atual:
             funcoes = ", ".join(sorted(papeis.get(pessoa.id, ()))) or "sem papel institucional vigente"
-            usuarios[pessoa.id] = (conta.id, f"{pessoa.matricula} · {pessoa.nome} — {funcoes}")
+            if reais:
+                identidade = _identidade(sessao, conta.id, vinculos_vigentes=True)
+                secretarias = sorted({v['unidade'] for v in identidade['designacoes']})
+                usuarios[pessoa.id] = (conta.id, f"{identidade_demonstrativa(pessoa.nome)} — {pessoa.matricula} — {', '.join(secretarias)}")
+            else:
+                usuarios[pessoa.id] = (conta.id, f"{pessoa.matricula} · {pessoa.nome} — {funcoes}")
     return list(usuarios.values())
 
 
