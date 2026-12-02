@@ -17,8 +17,25 @@ def aviso_demonstracao(padrao='Ambiente de demonstração — utilize exclusivam
 
 
 def configurar_ambiente_demonstrativo(paginas):
+    paginas.env.globals['metadado_identidade_demo'] = metadado_identidade_demo
     paginas.env.globals['dados_reais_demonstracao'] = dados_reais_demonstracao
     paginas.env.globals['aviso_demonstracao'] = aviso_demonstracao
+
+
+def metadado_identidade_demo(identidade, campo):
+    if campo == '0.1':
+        return identidade_demonstrativa(identidade['nome']) if dados_reais_demonstracao() else identidade['nome']
+    if not dados_reais_demonstracao():
+        return 'Cadastro funcional autorizado indisponível nesta demonstração.'
+    if campo == '0.3':
+        return 'não informado'
+    papeis = {'responsavel_registro': 'APA', 'preenchedor': 'ARP', 'aal_form2': 'AAL'}
+    vinculos = identidade.get('designacoes', [])
+    for codigo, rotulo in papeis.items():
+        unidades = sorted({v['unidade'] for v in vinculos if v['papel'] == codigo})
+        if unidades:
+            return rotulo + ' — ' + ', '.join(unidades)
+    return 'Papel não informado'
 
 
 def identidade_demonstrativa(nome):
