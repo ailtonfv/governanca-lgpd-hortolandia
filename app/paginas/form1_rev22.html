@@ -77,16 +77,6 @@
     avisoNome.hidden = texto === catalogo;
     avisoNome.textContent = !texto ? 'Informe o nome. No catálogo: ' + catalogo + '.' : 'O nome difere do catálogo (' + catalogo + '). Se o catálogo estiver errado, peça a correção à TI.';
   });
-  let alterado = false;
-  const marcarAlteracao = () => { alterado = true; const apresentacao = document.getElementById('apresentacao-apa'); if (apresentacao) apresentacao.hidden = true; };
-  document.querySelectorAll('.filas-form2 form').forEach(form => {
-    form.addEventListener('input', marcarAlteracao);
-    form.addEventListener('change', marcarAlteracao);
-    form.addEventListener('submit', () => { alterado = false; });
-    form.addEventListener('reset', () => { alterado = false; });
-  });
-  window.addEventListener('beforeunload', event => {
-    if (alterado) { event.preventDefault(); event.returnValue = ''; }
-  });
+
 })();
-</script><script src="/estaticos/outro.js" defer></script>{% endblock %}
+</script><script src="/estaticos/outro.js" defer></script><script src="/estaticos/saida_form1.js" defer></script>{% endblock %}
