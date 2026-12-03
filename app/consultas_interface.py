@@ -1387,7 +1387,9 @@ def carregar_registro(sessao, conta_id, registro_id):
         None if conferencia_integral is None
         else sessao.get(Pessoa, conferencia_integral.solicitada_por_id)
     )
+    from app.historico_importacao import correcoes_importacao
     resumo["form1_integral"] = {
+        "correcoes_importacao": correcoes_importacao(sessao, registro.id),
         "fluxo_conferencia": projetar_fluxo_conferencia(sessao, registro.id, registro.unidade_principal_atual_id),
         "situacao": "rascunho" if rascunho_integral is not None else "nao_iniciado",
         "pode_atribuir_arp": pode_atribuir_arp,

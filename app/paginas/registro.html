@@ -346,6 +346,14 @@
       {% else %}
       <p class="ajuda">Nenhuma ação de conferência interna está disponível para seu perfil neste momento.</p>
       {% endif %}
+      {% if registro.form1_integral.correcoes_importacao %}
+      <section class="area-somente-leitura" id="historico-correcoes-carga">
+        <h3>Histórico de correções da carga</h3>
+        {% for correcao in registro.form1_integral.correcoes_importacao %}
+        <p><strong>Autor: {{ correcao.autor }}</strong> · {{ correcao.data|data_local }} · Versão de trabalho {{ correcao.versao }}<br>{{ correcao.motivo }}</p>
+        {% endfor %}
+      </section>
+      {% endif %}
       {% if registro.form1_integral.historico_conferencias %}
       <details id="historico-conferencias-form1" class="historico-conferencias-form1 area-somente-leitura">
         <summary>Somente leitura — Histórico de apresentações internas</summary>
