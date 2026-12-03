@@ -286,7 +286,11 @@ def salvar(sessao, *, comando_id,conta_id,registro_id,versao_lida,bloco,resposta
         if key not in fields or not isinstance(value,str) or len(value)>1000 or '\x00' in value:raise ValueError('Complemento inválido.')
         if value.strip():extras[key]=value.strip()
         else:extras.pop(key,None)
-    from app.opcao_outro import validar_outro
+    from app.opcao_outro import validar_outro, selecionou_outro
+    # Complemento desmarcado não integra a resposta corrente, mesmo em POST forjado.
+    for key,q in fields.items():
+        if q['kind'] in ('single','multi') and not selecionou_outro(merged.get(key)):
+            extras.pop(key,None)
     for key in set(validated)|set(complementos or {}):
         # Somente valores de alternativas conhecidas; texto livre nunca é alternativa.
         if fields[key]['kind'] in ('single','multi') and ativa(key,merged):

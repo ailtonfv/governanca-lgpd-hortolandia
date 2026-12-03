@@ -191,3 +191,4 @@ body:has(.pagina-bloco-form2) .conteudo { padding-top: .5rem; }
   font-size: .8em;
   font-weight: 600;
 }
+[data-outro-origem][hidden] { display: none !important; }

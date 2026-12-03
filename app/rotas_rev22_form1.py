@@ -80,6 +80,8 @@ def renderizar_bloco(request,registro_id,conta_id,bloco,conjunto,sessao,*,tentat
         for item in contagens.values():item.update(respondidas=0,texto='Ainda não preenchido')
     campos=[q for q in defs.values() if q['block']==bloco]
     for q in campos:
+        from app.opcao_outro import eh_outro
+        q['tem_complemento'] = q['kind'] in ('single','multi') and any(eh_outro(a) for a in q['options'])
         q['help']=orientacao_sem_marcadores(q.get('help',''))
         q['repetida']=bloco in (3,10) and q['id']!=f'{bloco}.1'
         origem=row if q['repetida'] else conteudo
