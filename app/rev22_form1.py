@@ -310,16 +310,13 @@ def orientacao_sem_marcadores(texto):
     """A orientação é texto, não uma segunda representação de controles."""
     linhas=[]
     for linha in (texto or '').splitlines():
-        if '☐' in linha:
-            prefixo = linha.split('☐', 1)[0].strip()
-            if prefixo and prefixo not in ('Alternativas:', 'Opções:'): linhas.append(prefixo)
-            continue
-        if '○' not in linha:
+        if not any(m in linha for m in ('☐', '○')):
             linhas.append(linha)
             continue
-        partes=[p.strip() for p in linha.split('○')]
+        partes=[p.strip() for p in re.split('[☐○]', linha)]
         prefixo=partes[0]
         alternativas=[p for p in partes[1:] if p]
-        lista=', '.join(alternativas[:-1])+' ou '+alternativas[-1] if len(alternativas)>1 else ''.join(alternativas)
+        lista=('; '.join(alternativas) if '☐' in linha else
+               ', '.join(alternativas[:-1])+' ou '+alternativas[-1] if len(alternativas)>1 else ''.join(alternativas))
         linhas.append((prefixo+' ' if prefixo else 'Alternativas: ')+lista)
     return re.sub(r'\bSe\s+Sim:\s*$', '', '\n'.join(linhas), flags=re.I).rstrip()
