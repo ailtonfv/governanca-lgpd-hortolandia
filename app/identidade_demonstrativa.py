@@ -70,12 +70,8 @@ def sessao_cabecalho(contexto):
         identidade = _identidade(sessao, conta, vinculos_vigentes=True)
         if not identidade:
             return None
-        papel = contexto.get('papel_principal34')
-        if not papel or papel == 'Consulta':
-            papeis = papeis_em_sessao(sessao, conta, identidade=identidade).split(' · ')
-            dpo = 'Encarregado de Dados (DPO)'
-            papel = dpo if dpo in papeis else papeis[0]
-        return {'nome': identidade['nome'], 'papel': papel}
+        papeis = papeis_em_sessao(sessao, conta, identidade=identidade)
+        return {'nome': identidade['nome'], 'papel': papeis}
 
 
 def papel_principal_forms34(papeis):
