@@ -14,7 +14,12 @@ from scripts.provisionar_contas_demo import (
     BASE, OPERACAO, ler_plano_base, retrato_registros, validar_backup,
 )
 
-FUNCOES = {"verificador": ("SEC-TI", "demo34_verificador")}
+FUNCOES = {
+    "verificador": ("SEC-TI", "demo34_verificador"),
+    "secretario": ("SEC-ESP", "demo34_secretario"),
+}
+CARGO_ID = "CARGO-SEC-ESP"
+CARGO_NOME = "Secretário(a) Municipal de Esporte e Lazer"
 
 
 def ler_plano(caminho):
@@ -52,14 +57,35 @@ def verificador(sessao, referencia, plano):
     return pessoa, "verificador" in papeis
 
 
+def secretario(sessao, referencia, _plano):
+    from sqlalchemy import or_, select
+    from app.modelos import Conta, Pessoa
+    from app.permissoes_forms34 import contexto
+
+    conta = sessao.get(Conta, CARGO_ID)
+    pessoas = sessao.scalars(select(Pessoa).where(
+        or_(Pessoa.id == CARGO_ID, Pessoa.matricula == CARGO_ID))).all()
+    if not conta and not pessoas:
+        return None, False
+    if (not conta or len(pessoas) != 1 or conta.pessoa_id != CARGO_ID
+            or pessoas[0].id != CARGO_ID or pessoas[0].matricula != CARGO_ID
+            or pessoas[0].nome != CARGO_NOME):
+        raise ValueError("Identificador de cargo em uso por um cadastro divergente.")
+    pessoa, papeis, _ = contexto(sessao, CARGO_ID, referencia)
+    if papeis != {"secretario", "leitor_unidade"}:
+        raise ValueError("A conta por cargo precisa ter exclusivamente o papel previsto.")
+    return pessoa, True
+
+
 def provisionar(motor, plano, data, papel, *, aplicar):
     from sqlalchemy import select, text
     from sqlalchemy.orm import Session
     from app.comandos import abrir_comando, fechar_comando
     from app.eventos import registrar_auditoria
-    from app.modelos import Designacao, Registro, Unidade
+    from app.modelos import Conta, Designacao, Pessoa, Registro, Unidade
 
     uid, codigo = FUNCOES[papel]
+    conferir = verificador if papel == "verificador" else secretario
     if motor.dialect.name != "postgresql" or motor.url.database != BASE:
         raise ValueError("Destino recusado. Use somente a base nominal da demonstração.")
     with Session(motor) as sessao, sessao.begin():
@@ -76,27 +102,32 @@ def provisionar(motor, plano, data, papel, *, aplicar):
         if not reg or reg.unidade_principal_atual_id != "SEC-ESP" or not unidade or not unidade.ativa:
             raise ValueError("O Registro ou a unidade não corresponde ao escopo autorizado.")
         referencia = SimpleNamespace(registro_id=reg.id, form=4)
-        pessoa, habilitado = verificador(sessao, referencia, plano)
+        pessoa, habilitado = conferir(sessao, referencia, plano)
         if not aplicar:
             return {"registros": antes, "papel": papel, "habilitado": habilitado}
         agora = datetime.now(timezone.utc)
         if data > agora.astimezone(ZoneInfo("America/Sao_Paulo")).date() or habilitado:
             raise ValueError("Autorização futura ou designação já vigente.")
-        if sessao.scalar(select(Designacao.id).where(
+        if pessoa and sessao.scalar(select(Designacao.id).where(
                 Designacao.pessoa_id == pessoa.id, Designacao.unidade_id == uid,
                 Designacao.papel == codigo)):
             raise ValueError("Já há uma designação. Nenhum vínculo existente foi alterado.")
         comando, repeticao = abrir_comando(
             sessao, f"{plano['referencia']}-{papel.upper()}", OPERACAO,
-            {"pessoa_id": pessoa.id, "papel": codigo, "unidade": uid,
+            {"pessoa_id": pessoa.id if pessoa else CARGO_ID, "papel": codigo, "unidade": uid,
              "autorizacao": plano["autorizacao"]}, "sistema", OPERACAO)
         if repeticao is not None:
             raise ValueError("Já existe um comando com essa referência.")
+        if pessoa is None:
+            pessoa = Pessoa(id=CARGO_ID, nome=CARGO_NOME, matricula=CARGO_ID, ativa=True)
+            sessao.add(pessoa)
+            sessao.flush()
+            sessao.add(Conta(id=CARGO_ID, pessoa_id=CARGO_ID, ativa=True))
         sessao.add(Designacao(pessoa_id=pessoa.id, unidade_id=uid, papel=codigo,
                               ativa=True, vigente_de=agora,
                               fundamento_administrativo=plano["autorizacao"]))
         sessao.flush()
-        if not verificador(sessao, referencia, plano)[1]:
+        if not conferir(sessao, referencia, plano)[1]:
             raise ValueError("A habilitação esperada não foi reconhecida.")
         registrar_auditoria(sessao, OPERACAO, "sistema", OPERACAO,
                             {"pessoa_id": pessoa.id, "unidade_id": uid, "papel": codigo,
