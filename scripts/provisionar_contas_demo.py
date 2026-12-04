@@ -26,7 +26,7 @@ TABELAS_REGISTROS = (
 INVENTARIO = re.compile(r"invent[aá]rio|plano[_-]carga|carga[_-]invent", re.I)
 
 
-def ler_plano(caminho):
+def ler_plano_base(caminho, tipo, campos):
     caminho = caminho.resolve(strict=True)
     pasta = caminho.parent
     if any(INVENTARIO.search(p) for p in caminho.parts) or any(
@@ -38,7 +38,7 @@ def ler_plano(caminho):
     if any((p / ".git").exists() for p in (pasta, *pasta.parents)):
         raise ValueError("O plano deve ficar fora do Git.")
     plano = json.loads(caminho.read_text(encoding="utf-8-sig"))
-    if set(plano) != {"tipo", "referencia", "data", "autorizacao", "pessoas"} or plano["tipo"] != TAREFA:
+    if set(plano) != {"tipo", "referencia", "data", "autorizacao"} | campos or plano["tipo"] != tipo:
         raise ValueError("Este script aceita somente planos de provisionamento de contas.")
     if not re.fullmatch(r"LOTE[0-9]{1,3}[A-Z]-[0-9]{8}", plano["referencia"]):
         raise ValueError("Informe uma referência administrativa da demonstração.")
@@ -47,6 +47,11 @@ def ler_plano(caminho):
         raise ValueError("Data e referência administrativa divergentes.")
     if not isinstance(plano["autorizacao"], str) or not 0 < len(plano["autorizacao"].strip()) <= 250:
         raise ValueError("Informe o fundamento da autorização.")
+    return caminho, plano, data
+
+
+def ler_plano(caminho):
+    caminho, plano, data = ler_plano_base(caminho, TAREFA, {"pessoas"})
     if not isinstance(plano["pessoas"], dict) or set(plano["pessoas"]) != set(PAPEIS):
         raise ValueError("Informe exatamente uma pessoa para cada papel previsto.")
     for pessoa in plano["pessoas"].values():
