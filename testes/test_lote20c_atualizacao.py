@@ -59,7 +59,9 @@ def test_atualizacao_sistema_idempotente_preserva_protegido_e_autoria(destino_va
         conta.ativa=True;cid=conta.id;s.commit()
     pagina=TestClient(app).get(f'/registros/{rid}?conta_id={cid}')
     assert pagina.status_code==200
-    assert 'Histórico de correções da carga' in pagina.text
+    assert 'Histórico do Registro' in pagina.text
+    assert 'id="historico-correcoes-carga"' in pagina.text[pagina.text.rindex('<section'):]
+    assert f'/registros/{rid}?conta_id={cid}#historico-correcoes-carga' in pagina.text
     assert motivo in pagina.text and 'Autor: sistema' in pagina.text
 
 

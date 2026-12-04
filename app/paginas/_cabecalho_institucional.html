@@ -14,5 +14,6 @@
 </header>
 {% if sessao_atual %}
 <div class="faixa-sessao"><span><strong>Em sessão:</strong> {{ sessao_atual.nome|identidade_demonstrativa }} · {{ sessao_atual.papel }}</span>
+{% if registro is defined and registro.id is defined %}<a class="central-sessao" href="/registros/{{ registro.id }}?conta_id={{ (conta_id or request.query_params.get('conta_id'))|urlencode }}#historico-correcoes-carga">Histórico</a>{% endif %}
 {% if request.url.path.rstrip("/") == "/central" %}<a class="central-sessao" href="#escolher-servidor">Central de Acesso (trocar servidor)</a>{% else %}<a class="central-sessao" href="/central?conta_id={{ (conta_id or request.query_params.get('conta_id'))|urlencode }}">Central de Acesso (trocar servidor)</a>{% endif %}</div>
 {% endif %}
