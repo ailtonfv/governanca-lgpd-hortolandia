@@ -74,3 +74,31 @@ def test_correcao_textual_registra_autorizacao_sem_alterar_resto(destino_vazio):
         evento = correcoes_importacao(s, item['registro_id'])[-1]
         assert evento['autor'] == 'sistema'
         assert evento['motivo'] == plano['motivo_autorizacao']
+
+
+def test_retirada_setor_inferido_preserva_pendencia_e_registro_protegido(destino_vazio):
+    from app.historico_importacao import correcoes_importacao
+
+    plano, protegido_antes = preparar(destino_vazio)
+    plano['alteracoes'] = plano['alteracoes'][:1]
+    item = plano['alteracoes'][0]
+    rid = item['registro_id']
+    item['respostas'] = {'14.1': 'Sim', '14.1.1': 'Pendência sintética.', '14.1.2': 'Setor inferido.'}
+    atualizar(destino_vazio, plano, teste=True)
+    with Session(destino_vazio) as s:
+        rascunho = s.get(RascunhoForm1Integral, rid)
+        respostas_esperadas = deepcopy(rascunho.conteudo['respostas'])
+        del respostas_esperadas['14.1.2']
+        item.update(versao=rascunho.versao_rascunho, lacre=rascunho.lacre_conteudo,
+                    respostas={'14.1.2': None})
+    plano['comando_id'] = 'RETIRADA-SETOR-TESTE'
+    plano['motivo_autorizacao'] = 'Autorização sintética para retirada de informação inferida.'
+    atualizar(destino_vazio, plano, teste=True)
+    with Session(destino_vazio) as s:
+        rascunho = s.get(RascunhoForm1Integral, rid)
+        protegido = s.get(RascunhoForm1Integral, plano['protegidos'][0])
+        assert rascunho.conteudo['respostas'] == respostas_esperadas
+        assert protegido.conteudo == protegido_antes
+        evento = correcoes_importacao(s, rid)[-1]
+        assert evento['autor'] == 'sistema'
+        assert evento['motivo'] == plano['motivo_autorizacao']
