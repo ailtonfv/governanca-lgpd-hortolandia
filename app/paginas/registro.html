@@ -323,8 +323,8 @@
         <input type="hidden" name="conta_id" value="{{ conta_id }}">
         <input type="hidden" name="comando_id" value="{{ comando_solicitar_conferencia }}">
         <input type="hidden" name="versao_lida" value="{{ registro.form1_integral.rascunho.versao }}">
-        <button class="botao-primario" type="button" data-abrir-dialogo="apresentar-registro">Apresentar ao APA para conferência</button>
-        {% call confirmacao(id="apresentar-registro", titulo="Apresentar o FORM 1 para conferência?", titulo_id="titulo-apresentar", principal="Apresentar ao APA", cancelar="Continuar revisando", tipo="submit", cancelar_attr="data-fechar-dialogo", registro=registro.codigo_lgpd) %}
+        <button class="botao-primario" type="button" data-confirmacao-explicita data-abrir-dialogo="apresentar-registro">Apresentar ao APA para conferência</button>
+        {% call confirmacao(id="apresentar-registro", titulo="Apresentar a versão atual ao APA?", titulo_id="titulo-apresentar", principal="Apresentar", cancelar="Cancelar", tipo="submit", cancelar_attr="data-fechar-dialogo", registro=registro.codigo_lgpd) %}
         <p>{{ registro.form1_integral.aviso_apresentacao }}</p><p>A edição ficará suspensa até a decisão.</p>
         {% endcall %}
       </form>
@@ -338,8 +338,8 @@
         <input type="hidden" name="conta_id" value="{{ conta_id }}">
         <input type="hidden" name="comando_id" value="{{ comando_solicitar_conferencia }}">
         <input type="hidden" name="versao_lida" value="{{ registro.form1_integral.rascunho.versao }}">
-        <button class="botao-primario" type="button" data-abrir-dialogo="apresentar-registro">Apresentar ao APA para conferência</button>
-        {% call confirmacao(id="apresentar-registro", titulo="Apresentar o FORM 1 para conferência?", titulo_id="titulo-apresentar", principal="Apresentar ao APA", cancelar="Continuar revisando", tipo="submit", cancelar_attr="data-fechar-dialogo", registro=registro.codigo_lgpd) %}
+        <button class="botao-primario" type="button" data-confirmacao-explicita data-abrir-dialogo="apresentar-registro">Apresentar ao APA para conferência</button>
+        {% call confirmacao(id="apresentar-registro", titulo="Apresentar a versão atual ao APA?", titulo_id="titulo-apresentar", principal="Apresentar", cancelar="Cancelar", tipo="submit", cancelar_attr="data-fechar-dialogo", registro=registro.codigo_lgpd) %}
         <p>{{ registro.form1_integral.aviso_apresentacao }}</p><p>A edição ficará suspensa até a decisão.</p>
         {% endcall %}
       </form>

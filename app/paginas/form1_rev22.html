@@ -80,9 +80,9 @@
 
 <button type="reset" form="respostas-bloco" class="botao-link-secundario">Descartar alterações</button>
 <button type="submit" form="respostas-bloco" class="botao-primario">Salvar bloco {{ bloco }}</button>
-{% if bloco == 14 %}<button id="apresentacao-apa" type="button" data-abrir-dialogo="dialogo-form-apresentar-apa" form="form-apresentar-apa" class="botao-link" {% if not iniciou %}disabled{% endif %}>Apresentar ao APA para conferência</button>{% endif %}
+{% if bloco == 14 %}<button id="apresentacao-apa" type="button" data-confirmacao-explicita data-abrir-dialogo="dialogo-form-apresentar-apa" form="form-apresentar-apa" class="botao-link" {% if not iniciou %}disabled{% endif %}>Apresentar ao APA para conferência</button>{% endif %}
 </div>
-{% if bloco == 14 %}{% call confirmacao(id="dialogo-form-apresentar-apa", titulo="Apresentar o FORM 1 ao APA?", titulo_id="titulo-form-apresentar-apa", principal="Apresentar ao APA", cancelar="Cancelar", form="form-apresentar-apa", tipo="submit", cancelar_attr="data-fechar-dialogo", registro=registro.codigo_lgpd) %}<p>{{ aviso_apresentacao }}</p>
+{% if bloco == 14 %}{% call confirmacao(id="dialogo-form-apresentar-apa", titulo="Apresentar a versão atual ao APA?", titulo_id="titulo-form-apresentar-apa", principal="Apresentar", cancelar="Cancelar", form="form-apresentar-apa", tipo="submit", cancelar_attr="data-fechar-dialogo", registro=registro.codigo_lgpd) %}<p>{{ aviso_apresentacao }}</p>
   {% endcall %}{% endif %}
 <script defer src="/estaticos/confirmar_acao_fila.js"></script>
 {% endif %}</div>

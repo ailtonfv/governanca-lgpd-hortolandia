@@ -12,6 +12,8 @@ document.querySelectorAll('[data-abrir-dialogo]').forEach(function (abrir) {
     if (!dialogo.open) {
       evento.preventDefault();
       confirmar();
+    } else if (abrir.hasAttribute('data-confirmacao-explicita') && !dialogo.contains(evento.submitter)) {
+      evento.preventDefault();
     }
   });
   dialogo.querySelector('[data-fechar-dialogo]').addEventListener('click', function () {
