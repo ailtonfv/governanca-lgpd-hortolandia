@@ -41,7 +41,7 @@
 {% if q.kind=='multi' %}
 <input type="hidden" name="r:{{ q.id }}" value="">
 {% macro alternativa(a) %}
-<label><input type="checkbox" name="r:{{ q.id }}" value="{{ a }}" {% if a in (q.valor or []) %}checked{% endif %}>{{ q.option_labels.get(a,a) if q.option_labels else a }}{% if q.option_attributes and q.option_attributes.get(a,{}).get("sensivel") %} <small class="selo-sensivel">sensível</small>{% endif %}</label>
+<label><input type="checkbox" name="r:{{ q.id }}" value="{{ a }}" {% if a in (q.valor or []) %}checked{% endif %}>{{ q.option_labels.get(a,a) if q.option_labels else a }}{% if q.option_attributes and q.option_attributes.get(a,{}).get("sensivel") %} <small class="selo-sensivel">sensível</small>{% endif %}{% if q.option_attributes and q.option_attributes.get(a, {}).get("dica") %} <small>· {{ q.option_attributes[a].dica }}</small>{% endif %}</label>
 {% endmacro %}
 {% if q.id in ('3.4.2', '4.2.5.1', '5.1', '6.2.2', '9.2.2', '10.4') %}
 {% set finais = ('Outro', 'A confirmar') %}
