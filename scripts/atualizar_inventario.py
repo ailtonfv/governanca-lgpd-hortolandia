@@ -58,6 +58,31 @@ def atualizar(motor, plano, *, teste=False):
                 if value not in (None,'',[]) and not rev.ativa(key,novo['respostas']):
                     raise ValueError('Pergunta inativa no plano de atualização.')
             from app.opcao_outro import validar_outro
+            for ajuste in item.get('conjuntos', []):
+                bloco = str(ajuste['bloco'])
+                conjuntos = novo.get('conjuntos_rev22', {}).get(bloco, [])
+                encontrados = [c for c in conjuntos if c['id'] == ajuste['id']]
+                if len(encontrados) != 1:
+                    raise ValueError('Conjunto não encontrado; atualização recusada.')
+                conjunto = encontrados[0]
+                for grupo in ('respostas', 'complementos'):
+                    for key, value in ajuste.get(grupo, {}).items():
+                        if key not in defs or str(defs[key]['block']) != bloco:
+                            raise ValueError('Campo fora do bloco do conjunto.')
+                        if grupo == 'respostas':
+                            value = rev.validar(defs[key], value)
+                        elif value is not None and (not isinstance(value, str) or len(value) > 2000):
+                            raise ValueError('Complemento inválido.')
+                        if value is None:
+                            conjunto.setdefault(grupo, {}).pop(key, None)
+                        else:
+                            conjunto.setdefault(grupo, {})[key] = value
+                contexto = {**novo['respostas'], **conjunto['respostas']}
+                for key in set(ajuste.get('respostas', {})) | set(ajuste.get('complementos', {})):
+                    if contexto.get(key) not in (None, '', []) and not rev.ativa(key, contexto):
+                        raise ValueError('Pergunta inativa no conjunto.')
+                    if defs[key]['kind'] in ('single', 'multi'):
+                        validar_outro(contexto.get(key), conjunto.get('complementos', {}).get(key, ''), 'F1-'+key)
             # Mesmo validador do salvamento, sem alterar campos fora do plano.
             for key in set(item.get('respostas',{}))|set(item.get('complementos',{})):
                 q=defs[key]
