@@ -27,18 +27,30 @@ def test_c217_cartilha_presente_nos_14_blocos(sessao,documento_integrado):
         assert f'Orientação fictícia de {chave}.' in pagina.text
 
 
-def test_c217_montagem_recusa_documento_ausente_e_confere_copia(tmp_path,documento_local,monkeypatch):
+def test_c217_montagem_recusa_documento_ausente_e_confere_copia(
+    tmp_path, documento_local, documento_integrado, monkeypatch,
+):
     from scripts import preparar_cartilha_entrega as montagem
-    from app import cartilha_local
+    from app import cartilha_local, cartilha_topicos
     import shutil
     origem=tmp_path/'origem'; destino=tmp_path/'entrega'
     with pytest.raises(ValueError,match='ausente'):montagem.preparar(origem,destino)
     relativo=Path('documentos_locais/cartilha')/montagem.ARQUIVO_CARTILHA
     (origem/relativo).parent.mkdir(parents=True)
     shutil.copy2(cartilha_local.CAMINHO_CARTILHA,origem/relativo)
-    monkeypatch.setattr(montagem,'SHA256_CARTILHA',cartilha_local.SHA256_CARTILHA)
+    relativos_integrados = {
+        Path('documentos_locais/cartilha') / cartilha_local.ARQUIVO_CARTILHA_INTEGRADA:
+            cartilha_local.CAMINHO_CARTILHA_INTEGRADA,
+        Path('app/catalogos/topicos_cartilha.json'): cartilha_topicos.CAMINHO_TOPICOS,
+    }
+    for caminho, fonte in relativos_integrados.items():
+        (origem / caminho).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(fonte, origem / caminho)
+    monkeypatch.setattr(montagem, 'SHA256_CARTILHA', cartilha_local.SHA256_CARTILHA)
     alvo=montagem.preparar(origem,destino)
     assert alvo.read_bytes()==(origem/relativo).read_bytes()
+    for caminho, fonte in relativos_integrados.items():
+        assert (destino / caminho).read_bytes() == fonte.read_bytes()
     assert montagem.preparar(origem,destino)==alvo
 
 

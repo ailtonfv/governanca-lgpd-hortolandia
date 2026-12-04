@@ -108,7 +108,9 @@ def test_todos_links_abrem_secao_correta_sem_alterar_rascunho(sessao, documento_
         assert 'Para voltar ao FORM, feche esta aba (no × da aba ou com Ctrl+W).' in destino.text
         elementos_destino = Elementos(destino.text).elementos
         assert not any(t == 'form' for t, _, _ in elementos_destino)
-        assert [a.get('src') for t, a, _ in elementos_destino if t == 'script'] == ['/estaticos/fechar_cartilha.js']
+        assert [a.get('src') for t, a, _ in elementos_destino if t == 'script'] == [
+            '/estaticos/fechar_cartilha.js', '/estaticos/textareas_expansiveis.js',
+        ]
         assert 'private, no-store' == destino.headers['cache-control']
     sessao.expire_all()
     depois = sessao.get(RascunhoForm1Integral, rid)
