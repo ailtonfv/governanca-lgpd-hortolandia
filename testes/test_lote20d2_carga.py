@@ -38,3 +38,20 @@ def test_correcao_conjunto_preserva_outros_e_recusa_alternativa_inexistente(dest
         else:
             assert depois['conjuntos_rev22']['10'][1] == antes['conjuntos_rev22']['10'][1]
             assert depois['conjuntos_rev22']['10'][0]['complementos']['10.3'] == 'Meio complementar fictício.'
+
+
+def test_correcao_categoria_e_complemento_preserva_demais_campos(destino_vazio):
+    plano, _ = preparar(destino_vazio)
+    plano['alteracoes'] = plano['alteracoes'][:1]
+    item = plano['alteracoes'][0]
+    item['respostas'] = {'5.1': ['Nome', 'Outro']}
+    item['complementos'] = {'5.1': 'Categoria fictícia.'}
+    with Session(destino_vazio) as s:
+        antes = deepcopy(s.get(RascunhoForm1Integral, item['registro_id']).conteudo)
+    assert atualizar(destino_vazio, plano, teste=True)['permitido']
+    with Session(destino_vazio) as s:
+        depois = s.get(RascunhoForm1Integral, item['registro_id']).conteudo
+        assert depois['respostas']['5.1'] == ['Nome', 'Outro']
+        assert depois['complementos']['5.1'] == 'Categoria fictícia.'
+        for key, value in antes['respostas'].items():
+            if key != '5.1': assert depois['respostas'][key] == value
