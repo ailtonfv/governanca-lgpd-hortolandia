@@ -55,3 +55,22 @@ def test_correcao_categoria_e_complemento_preserva_demais_campos(destino_vazio):
         assert depois['complementos']['5.1'] == 'Categoria fictícia.'
         for key, value in antes['respostas'].items():
             if key != '5.1': assert depois['respostas'][key] == value
+
+
+def test_correcao_textual_registra_autorizacao_sem_alterar_resto(destino_vazio):
+    from app.historico_importacao import correcoes_importacao
+    plano, _ = preparar(destino_vazio)
+    plano['alteracoes'] = plano['alteracoes'][:1]
+    item = plano['alteracoes'][0]
+    with Session(destino_vazio) as s:
+        antes = deepcopy(s.get(RascunhoForm1Integral, item['registro_id']).conteudo)
+    item['respostas'] = {'2.6': 'Frase corrigida fictícia. Demais informações preservadas.'}
+    plano['motivo_autorizacao'] = 'Autorização fictícia para correção textual.'
+    atualizar(destino_vazio, plano, teste=True)
+    with Session(destino_vazio) as s:
+        depois = s.get(RascunhoForm1Integral, item['registro_id']).conteudo
+        for key, value in antes['respostas'].items():
+            if key != '2.6': assert depois['respostas'][key] == value
+        evento = correcoes_importacao(s, item['registro_id'])[-1]
+        assert evento['autor'] == 'sistema'
+        assert evento['motivo'] == plano['motivo_autorizacao']
