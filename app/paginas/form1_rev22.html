@@ -38,7 +38,24 @@
 {% for q in campos if q.repetida==repetida %}{% if q.erro %}<p id="erro-{{ q.id }}" class="erro-campo" role="alert">{{ q.erro }}</p>{% endif %}<fieldset id="pergunta-{{ q.id }}" data-condicao-pergunta="{{ q.id }}" {% if q.erro %}aria-invalid="true" aria-describedby="erro-{{ q.id }}"{% endif %} {% if not q.ativa %}disabled hidden{% endif %}><legend data-titulo-padrao="F1-{{ q.id }} — {{ q.question }}" {% if q.question_by_answer %}data-titulo-condicional='{{ q.question_by_answer|tojson }}'{% endif %}>F1-{{ q.id }} — {{ q.question_by_answer.text if q.question_by_answer and contexto_condicoes.get(q.question_by_answer.source)==q.question_by_answer.value else q.question }}</legend>
 
 {% if q.id=='9.2.2' and retirada_antiga %}<p>Uma pergunta deste bloco foi retirada; sua resposta antiga está no histórico.</p>{% endif %}
-{% if q.kind=='multi' %}<input type="hidden" name="r:{{ q.id }}" value="">{% for a in q.options %}<label><input type="checkbox" name="r:{{ q.id }}" value="{{ a }}" {% if a in (q.valor or []) %}checked{% endif %}>{{ q.option_labels.get(a,a) if q.option_labels else a }}{% if q.option_attributes and q.option_attributes.get(a,{}).get("sensivel") %} <small class="selo-sensivel">sensível</small>{% endif %}</label>{% endfor %}
+{% if q.kind=='multi' %}
+<input type="hidden" name="r:{{ q.id }}" value="">
+{% macro alternativa(a) %}
+<label><input type="checkbox" name="r:{{ q.id }}" value="{{ a }}" {% if a in (q.valor or []) %}checked{% endif %}>{{ q.option_labels.get(a,a) if q.option_labels else a }}{% if q.option_attributes and q.option_attributes.get(a,{}).get("sensivel") %} <small class="selo-sensivel">sensível</small>{% endif %}</label>
+{% endmacro %}
+{% if q.id in ('3.4.2', '4.2.5.1', '5.1', '6.2.2', '9.2.2', '10.4') %}
+{% set finais = ('Outro', 'A confirmar') %}
+<fieldset><legend>Dados pessoais</legend>
+{% for a in q.options if a not in finais and not q.option_attributes.get(a, {}).get("sensivel") %}{{ alternativa(a) }}{% endfor %}
+</fieldset>
+<fieldset><legend>Dados pessoais sensíveis (LGPD, art. 5º, II)</legend>
+<p>Exigem cuidado maior. Se o fluxo trata algum deles, marque.</p>
+{% for a in q.options if a not in finais and q.option_attributes.get(a, {}).get("sensivel") %}{{ alternativa(a) }}{% endfor %}
+</fieldset>
+{% for a in finais if a in q.options %}{{ alternativa(a) }}{% endfor %}
+{% else %}
+{% for a in q.options %}{{ alternativa(a) }}{% endfor %}
+{% endif %}
 {% elif q.kind in ('single','unit') %}<select aria-label="F1-{{ q.id }} — {{ q.question }}" name="r:{{ q.id }}"><option value="">Sem resposta</option>{% if q.kind=='unit' %}{% for u in unidades %}<option value="{{ u.id }}" {% if q.valor==u.id %}selected{% endif %}>{{ u.nome }}</option>{% endfor %}{% else %}{% for a in q.options %}<option value="{{ a }}" {% if q.valor==a %}selected{% endif %}>{{ q.option_labels.get(a,a) if q.option_labels else a }}</option>{% endfor %}{% endif %}</select>
 {% else %}<textarea name="r:{{ q.id }}" aria-label="F1-{{ q.id }} — {{ q.question }}" maxlength="2000">{{ q.valor or '' }}</textarea>{% endif %}
 {% if q.id == '1.3' %}<p class="aviso-leitura" id="aviso-nome-catalogo" data-nome-catalogo="{{ nome_catalogo }}" {% if q.valor == nome_catalogo %}hidden{% endif %}>{% if not (q.valor or '')|trim %}Informe o nome. No catálogo: {{ nome_catalogo }}.{% else %}O nome difere do catálogo ({{ nome_catalogo }}). Se o catálogo estiver errado, peça a correção à TI.{% endif %}</p>{% endif %}
