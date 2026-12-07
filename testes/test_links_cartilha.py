@@ -19,7 +19,7 @@ def test_chaves_das_telas_resolvem_na_edicao_instalada():
     doc = cartilha_local.CAMINHO_CARTILHA_INTEGRADA
     catalogo_local = cartilha_topicos.CAMINHO_TOPICOS
     if not doc.is_file() and not catalogo_local.is_file():
-        pytest.skip("Instale localmente a REV30.24 e o catálogo de tópicos para conferir os destinos reais.")
+        pytest.skip(f"Instale localmente a {cartilha_local.EDICAO_INTEGRADA} e o catálogo de tópicos para conferir os destinos reais.")
     raiz = Path(__file__).resolve().parents[1] / "app"
     chaves = {
         chave

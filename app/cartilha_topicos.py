@@ -13,7 +13,8 @@ CHAVES_CARTILHA = frozenset(f"CART-{numero:02d}" for numero in range(1, 55))
 def _ler_catalogo(caminho, mtime_ns, tamanho):
     dados = json.loads(caminho.read_text(encoding="utf-8"))
     topicos = dados["topicos"]
-    if dados["edicao"] != EDICAO_INTEGRADA or set(topicos) != CHAVES_CARTILHA:
+    edicoes = {dados["edicao"], *dados.get("edicoes_compativeis", [])}
+    if EDICAO_INTEGRADA not in edicoes or set(topicos) != CHAVES_CARTILHA:
         raise ValueError("Edição ou conjunto de chaves da Cartilha divergente.")
     if any(not isinstance(t["nome"], str) or not t["nome"].strip() or
            (not t.get("retirado") and (not isinstance(t["ancora"], str) or not t["ancora"].strip()))

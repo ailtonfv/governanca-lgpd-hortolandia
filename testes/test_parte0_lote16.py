@@ -11,6 +11,7 @@ from app.main import app
 
 
 def test_c217_cartilha_presente_nos_14_blocos(sessao,documento_integrado):
+    from app.cartilha_local import EDICAO_INTEGRADA
     from app.mapa_cartilha import FORM1_BLOCOS
 
     reg,c,url=abrir(sessao)
@@ -21,7 +22,7 @@ def test_c217_cartilha_presente_nos_14_blocos(sessao,documento_integrado):
         assert '(abre em outra aba)' in html
         destino = unescape(link[1])
         chave = FORM1_BLOCOS[bloco][0]
-        assert f'/cartilha/REV30.24/{chave}?' in destino
+        assert f'/cartilha/{EDICAO_INTEGRADA}/{chave}?' in destino
         pagina = c.get(destino)
         assert pagina.status_code==200
         assert f'Orientação fictícia de {chave}.' in pagina.text

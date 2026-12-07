@@ -1,6 +1,7 @@
 """Links dos instrumentos e do dashboard com edição e autorizações fictícias."""
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
+from app.cartilha_local import EDICAO_INTEGRADA
 from app.main import app
 from app.mapa_cartilha import CARTILHA_DASHBOARD, FORM2_BLOCOS, FORM3_BLOCOS, FORM4_BLOCOS
 from testes.apoio_entrada import ClienteAposApresentacao
@@ -18,7 +19,7 @@ def _links(resposta, chaves):
     for link in links:
         assert link["target"] == "_blank"
         assert set(link["rel"].split()) == {"noopener", "noreferrer"}
-        assert "/cartilha/REV30.24/" + link["data-cartilha-chave"] in link["href"]
+        assert f"/cartilha/{EDICAO_INTEGRADA}/" + link["data-cartilha-chave"] in link["href"]
     return links
 
 
@@ -60,7 +61,7 @@ def test_links_do_dashboard_e_limites_da_rota(dados, documento_integrado):
             destino = cliente.get(link["href"])
             assert destino.status_code == 200
             assert "Tópico fictício " + link["data-cartilha-chave"] in destino.text
-    rota = "/ajuda/cartilha/REV30.24/CART-51"
+    rota = f"/ajuda/cartilha/{EDICAO_INTEGRADA}/CART-51"
     assert cliente.get(rota + "?origem=dashboard&conta_id=INEXISTENTE").status_code == 403
     assert cliente.get(rota + "?origem=central&conta_id=CONTA-B1").status_code == 404
     externo = ClienteAposApresentacao(app, client=("192.0.2.10", 51518))
