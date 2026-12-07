@@ -90,7 +90,14 @@ def test_catalogo_novo_preserva_codigos_e_listas():
     categorias=set(novo['5.1']['options'])-set(antigo['5.1']['options'])
     assert len(categorias)==1
     for key in ('3.4.2','4.2.5.1','6.2.2','9.2.2','10.4'):assert categorias<=set(novo[key]['options'])
-    assert len(set(novo['8.2']['options'])-set(antigo['8.2']['options']))==4
+    opcoes_novas = set(novo['8.2']['options']) - set(antigo['8.2']['options'])
+    assert opcoes_novas == {
+        'CadFT',
+        'CONTROLE_HORA_EXTRA',
+        'Ouvidoria Geral',
+        'Preços Públicos',
+        'UPLog',
+    }
     assert novo['8.2']['options'][-2:]==['A confirmar','Outro']
 
 
