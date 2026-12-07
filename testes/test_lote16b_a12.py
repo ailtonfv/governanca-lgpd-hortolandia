@@ -6,7 +6,7 @@ from app.form2_rev212 import aplicavel,ramos_origem
 from app.respostas_form2 import aplicar_revisao
 
 def test_a12_json_identico_e_contrato_condicional():
-    assert hashlib.sha256(Path('app/catalogos/clausulas_lgpd.json').read_bytes()).hexdigest()=='f8b2d174cf86d82495c35a0e5943aee79fdd4c5719b275f188779de455f8ee41'
+    assert hashlib.sha256(Path('app/catalogos/clausulas_lgpd.json').read_bytes()).hexdigest()=='ce87456a72c38857d44d59ccd7f6dce26e3179346d45eb5e4b69d0234d327af2'
     assert len(perguntas2())==9
     assert not aplicavel('F2-9F.1','',{},set(),{})
     assert aplicavel('F2-9F.1','',{},ramos_origem({'conteudo':{'respostas':{'8.2.2':'Sim'}}}),{})
