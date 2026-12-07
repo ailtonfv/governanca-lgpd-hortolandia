@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 180" width="140" height="180">
+  <title>ZeloDados</title>
+  <g transform="translate(10,34) scale(1.0)">
+    <path d="M37 28 V2 A23 23 0 0 1 83 2 V28" fill="none" stroke="#3C9D4E" stroke-width="11" stroke-linecap="round"/>
+    <path d="M20 24 H100 C105 24 109 28 109 33 V66 C109 98 88 121 60 134 C32 121 11 98 11 66 V33 C11 28 15 24 20 24 Z" fill="#0D3B56"/>
+    <path d="M37 52 H81 L38 102 H84" fill="none" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
