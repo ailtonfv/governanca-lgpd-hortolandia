@@ -15,10 +15,10 @@ from zipfile import BadZipFile, ZipFile
 from app.ajudas_cartilha_form1 import ARQUIVO_CARTILHA, SECOES_CARTILHA, SHA256_CARTILHA
 
 CAMINHO_CARTILHA = Path(__file__).resolve().parent.parent / "documentos_locais" / "cartilha" / ARQUIVO_CARTILHA
-EDICAO_INTEGRADA = "REV30.24"
-ARQUIVO_CARTILHA_INTEGRADA = "CARTILHA_LGPD_REV30_24_CANDIDATA_2026-11-27.docx"
+EDICAO_INTEGRADA = "REV30.26"
+ARQUIVO_CARTILHA_INTEGRADA = "CARTILHA_LGPD_REV30_26_CANDIDATA_2026-12-07.docx"
 CAMINHO_CARTILHA_INTEGRADA = CAMINHO_CARTILHA.with_name(ARQUIVO_CARTILHA_INTEGRADA)
-SHA256_CARTILHA_INTEGRADA = "d1b017de7b5156c8ebb34b801bd364f3cc84f908398093186c7b9d44e951701e"
+SHA256_CARTILHA_INTEGRADA = "083b9cee8e4ca187677b52a8e9d36b7908be23d4ebc0128c694ab2e7d209e5ac"
 NS = {
     "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
