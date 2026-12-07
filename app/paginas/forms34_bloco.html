@@ -1,4 +1,5 @@
-{% extends 'base.html' %}{% from '_faixa_ato.html' import faixa_ato %}
+{% extends 'base.html' %}
+{% block titulo %}FORM {{ ref.form }} · Bloco {{ bloco }} — {{ titulo_bloco }}{% endblock %}{% from '_faixa_ato.html' import faixa_ato %}
 {% block conteudo %}
 <link rel="stylesheet" href="{{ url_for('estaticos',path='/filas_form2.css') }}"><link rel="stylesheet" href="{{ url_for('estaticos',path='/forms34.css') }}?v=20261120-12f">
 <div class="forms34 filas-form2"><p class="etiqueta">{{ identificar_registro(registro) }}</p>

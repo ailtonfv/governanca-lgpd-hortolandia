@@ -1,4 +1,5 @@
-{% extends 'base.html' %}{% block conteudo %}
+{% extends 'base.html' %}
+{% block titulo %}Riscos e providências{% endblock %}{% block conteudo %}
 <link rel="stylesheet" href="/estaticos/forms34.css?v=20261119-12d"><h1>Riscos e providências</h1>
 <p>Servidor em sessão: <strong>{{ pessoa.nome|identidade_demonstrativa }}</strong></p>
 <form method="get"><input type="hidden" name="conta_id" value="{{ conta_id }}">{% if filtro_form %}<input type="hidden" name="form" value="{{ filtro_form }}">{% endif %}<label>Tema<select name="tema"><option value="">Todos os temas</option>{% for t in temas %}<option value="{{ t.codigo }}" {% if tema==t.codigo %}selected{% endif %}>{{ t.codigo }} · {{ t.nome }}</option>{% endfor %}</select></label><button type="submit">Filtrar</button></form>

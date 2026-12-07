@@ -3,7 +3,7 @@
 {% from '_identificador_pergunta.html' import codigo_pergunta %}
 {% extends "base.html" %}
 {% from '_links_instrumentos.html' import identificacao_servidor, retorno_painel with context %}
-{% block titulo %}{% if modo_legado %}Questionário sintético legado · {% endif %}{{ registro.codigo_lgpd }} · Governança LGPD{% endblock %}
+{% block titulo %}{% if modo_legado %}Questionário sintético legado · {% endif %}{{ registro.codigo_lgpd }}{% endblock %}
 {% block conteudo %}
 {% for selo in registro.etapa_atual.selos_condicoes|default([]) %}<p class="aviso-alerta">{{ selo }}</p>{% endfor %}
 {% if registro.form1_integral.aviso_estrutura %}<p class="aviso-leitura" role="status">{{ registro.form1_integral.aviso_estrutura }}</p>{% endif %}

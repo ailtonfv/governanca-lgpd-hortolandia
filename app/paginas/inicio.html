@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from '_links_instrumentos.html' import identificacao_servidor, link_form2, situacao_preparacao with context %}
 {% set titulo_pagina = 'Minhas preparações' if instrumento == 'form2' else 'Meus levantamentos' if instrumento == 'form1' else 'Painel de Registros' %}
-{% block titulo %}{{ titulo_pagina }} · Governança LGPD{% endblock %}
+{% block titulo %}{{ titulo_pagina }}{% endblock %}
 {% block conteudo %}
 {% set total_vazios = namespace(n=0) %}{% for r in registros if r.preenchimento_arp %}{% set total_vazios.n = total_vazios.n + r.preenchimento_arp.blocos_vazios|length %}{% endfor %}
 <link rel="stylesheet" href="{{ url_for('estaticos', path='/instrumentos_registro.css') }}">

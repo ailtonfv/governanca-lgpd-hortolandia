@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block titulo %}{{ registro.codigo_lgpd }} · Orientação do DPO{% endblock %}
 {% block conteudo %}
 <h1>{{ registro.codigo_lgpd }} · Orientação do DPO</h1>
 {% if retorno %}<p class="mensagem mensagem-sucesso" role="status">{{ retorno }}</p>{% endif %}

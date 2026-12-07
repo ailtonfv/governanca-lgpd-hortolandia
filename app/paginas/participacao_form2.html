@@ -1,5 +1,6 @@
 {% from '_confirmacao_ato.html' import confirmacao %}
 {% extends "base.html" %}
+{% block titulo %}{{ identificar_registro(registro) }} · Análise do FORM 2{% endblock %}
 {% block conteudo %}
 {% set situacoes = {'aguardando': 'aguardando responsável', 'em_atendimento': 'em atendimento', 'concluida': 'concluída'} %}
 <link rel="stylesheet" href="{{ url_for('estaticos', path='/filas_form2.css') }}"><div class="filas-form2">

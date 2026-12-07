@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block titulo %}Conferência da consolidação{% endblock %}
 {% block conteudo %}
 {% if resumo.complementos_pendentes %}<aside class="aviso-alerta">Complementos necessários antes de registrar a consolidação:<ul>{% for item in resumo.complementos_pendentes %}<li>{{ item.item }}</li>{% endfor %}</ul></aside>{% endif %}
 <link rel="stylesheet" href="{{ url_for('estaticos', path='/filas_form2.css') }}">

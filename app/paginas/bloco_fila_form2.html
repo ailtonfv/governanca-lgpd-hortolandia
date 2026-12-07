@@ -1,7 +1,8 @@
 {% from '_marca_r17.html' import marca %}
 {% from '_faixa_ato.html' import faixa_ato %}
 {% from '_identificador_pergunta.html' import codigo_pergunta %}
-{% extends "base.html" %}{% block conteudo %}
+{% extends "base.html" %}
+{% block titulo %}FORM 2 · Bloco da fila{% endblock %}{% block conteudo %}
 <link rel="stylesheet" href="{{ url_for('estaticos', path='/filas_form2.css') }}"><div class="filas-form2 pagina-bloco-form2">
 <h1>{{ registro.codigo_lgpd }} · FORM 2 · Bloco {{ numero }} — {{ titulos_blocos_form2().get(numero, bloco.titulo) }}</h1>{% from '_conferencia_r17.html' import resumo as resumo_r17 %}{% if conferencia_r17 %}{{ resumo_r17(conferencia_r17,base_r17,conta_id,false) }}{% endif %}
 {% include '_links_cartilha.html' %}

@@ -1,4 +1,5 @@
-{% extends 'base.html' %}{% block conteudo %}
+{% extends 'base.html' %}
+{% block titulo %}{{ titulo_lista if titulo_lista else "FORM " ~ form ~ " · Seus itens em andamento" }}{% endblock %}{% block conteudo %}
 <h1>{{ titulo_lista if titulo_lista else "FORM " ~ form ~ " · Seus itens em andamento" }}</h1>
 {% if itens %}<ul>{% for item in itens %}<li><a href="{{ item.href }}">{{ item.texto }}</a></li>{% endfor %}</ul>{% else %}<p>Nenhum item em andamento para você.</p>{% endif %}
 <p><a href="/central?conta_id={{ conta_id|urlencode }}">Voltar à Central de Acesso</a></p>

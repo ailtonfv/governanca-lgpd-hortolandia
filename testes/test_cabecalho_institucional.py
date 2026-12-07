@@ -29,7 +29,8 @@ def conferir_cabecalho(resposta):
     assert urlparse(img["src"]).netloc == "testserver"
     assert "tabindex" not in img and "onclick" not in img
     assert resposta.text.count("Prefeitura Municipal de Hortolândia") == 1
-    assert "Sistema Municipal de Governança LGPD" in resposta.text
+    assert "ZeloDados · Sistema Municipal de Governança e Proteção de Dados" in resposta.text
+    assert "<title>ZeloDados · " in resposta.text
     assert "Ambiente de demonstração — utilize exclusivamente dados fictícios." in resposta.text
     assert resposta.text.index('class="topo"') < resposta.text.index('<main')
 
