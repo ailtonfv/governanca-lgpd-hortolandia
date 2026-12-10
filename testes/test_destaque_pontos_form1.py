@@ -34,3 +34,28 @@ def test_cores_e_rotulos_dos_pontos_inclusive_r6(sessao):
     assert 'class="selo-ponto-atencao">Atenção prioritária</strong>' in resposta.text
     assert 'data-regra="R6" class="quadro-ponto-atencao ponto-atencao"' in resposta.text
     assert 'class="selo-ponto-atencao">Atenção</strong>' in resposta.text
+
+def test_faixa_do_painel_conta_risco_sem_r6(sessao):
+    com_risco = _registro(sessao, 'PAINEL-RISCO', {
+        '5.1': ['Dados genéticos'], '4.1.1': ['Crianças'],
+        '11.1': ['NUVEM_CONTA_PESSOAL_SERVIDOR', 'Papel ou documento físico'],
+    })
+    resposta = ClienteAposApresentacao(app).get('/painel', params={
+        'conta_id': 'CONTA-A1', 'secretaria_id': 'UNID-NORTE',
+    })
+
+    assert resposta.status_code == 200
+    cartao = resposta.text.split(f'id="cartao-registro-{com_risco}"', 1)[1].split('</article>', 1)[0]
+    assert re.search(r'2 pontos de atenção prioritária\s*· 1 de atenção', cartao)
+    assert f'/registros/{com_risco}?conta_id=CONTA-A1#pontos-de-atencao' in unescape(cartao)
+
+
+def test_painel_sem_faixa_quando_so_r6(sessao):
+    so_r6 = _registro(sessao, 'PAINEL-R6', {})
+    resposta = ClienteAposApresentacao(app).get('/painel', params={
+        'conta_id': 'CONTA-A1', 'secretaria_id': 'UNID-NORTE',
+    })
+
+    assert resposta.status_code == 200
+    sem_faixa = resposta.text.split(f'id="cartao-registro-{so_r6}"', 1)[1].split('</article>', 1)[0]
+    assert 'faixa-pontos-atencao' not in sem_faixa

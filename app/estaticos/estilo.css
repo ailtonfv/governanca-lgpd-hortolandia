@@ -512,3 +512,6 @@ body:has(.barra-salvar-bloco){padding-bottom:7rem}
 .ponto-atencao { --ponto-borda: #956100; --ponto-fundo: #fffaf0; --ponto-selo: #ffdf92; --ponto-texto-selo: #422b00; }
 .quadro-ponto-atencao { border: 2px solid var(--ponto-borda); border-radius: .45rem; background: var(--ponto-fundo); padding: .8rem 1rem; }
 .selo-ponto-atencao { display: inline-block; border-radius: .25rem; margin-right: .35rem; padding: .15rem .4rem; background: var(--ponto-selo); color: var(--ponto-texto-selo); }
+
+.faixa-pontos-atencao { display: block; margin-block: .65rem; padding: .4rem .6rem; border: 1px solid var(--ponto-borda); border-left-width: .25rem; border-radius: .3rem; background: var(--ponto-fundo); color: #17212b; font-weight: 700; text-decoration: underline; }
+.faixa-pontos-atencao:hover, .faixa-pontos-atencao:focus-visible { color: #17212b; outline: 2px solid var(--ponto-borda); outline-offset: 2px; }

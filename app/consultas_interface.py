@@ -691,6 +691,8 @@ def _resumo_registro(registro, unidade, sessao):
 
 
 def carregar_painel(sessao, conta_id, *, secretaria_id=None):
+    from app.pontos_atencao_form1 import contagem_pontos_de_risco
+
     identidade = _identidade(sessao, conta_id, vinculos_vigentes=secretaria_id is not None)
     if identidade is None:
         return None
@@ -902,6 +904,7 @@ def carregar_painel(sessao, conta_id, *, secretaria_id=None):
         rascunho = sessao.get(RascunhoForm1Integral, registro_id)
         conferencia = sessao.get(ConferenciaInternaForm1Integral, registro_id)
         confirmacao = _confirmacao_para_interface(sessao, registro_id)
+        resumo["pontos_de_risco"] = contagem_pontos_de_risco(rascunho.conteudo) if rascunho else None
         resumo["responsavel_proxima_etapa"] = None
         if conferencia is not None:
             resumo["situacao_form1_integral"] = resumo["fluxo_conferencia"]["estado"]

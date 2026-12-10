@@ -73,7 +73,7 @@ def ponto(codigo, titulo, texto, chaves, prioridade=False, faltantes=()):
             'nivel': PRIORITARIA if prioridade else ATENCAO, 'faltantes': faltantes}
 
 
-def pontos_do_form1(conteudo):
+def pontos_do_form1(conteudo, *, incluir_pendencias=True):
     catalogo = _catalogo_dos_pontos(conteudo)
     if catalogo is None:
         return []
@@ -124,8 +124,13 @@ def pontos_do_form1(conteudo):
         pontos.append(ponto('R5', 'Divulgação de imagem, vídeo ou voz',
             'O serviço divulga imagem, vídeo ou voz de pessoas. Vale conferir se as pessoas foram informadas e, '
             'no caso de crianças e adolescentes, se há autorização do responsável.', ('CART-23',), menor))
-    faltantes = pendencias(conteudo, catalogo)
+    faltantes = pendencias(conteudo, catalogo) if incluir_pendencias else []
     if faltantes:
         pontos.append(ponto('R6', 'Perguntas sem resposta', aviso_pendencias(faltantes),
                             ('CART-19',), faltantes=faltantes))
     return pontos
+
+def contagem_pontos_de_risco(conteudo):
+    pontos = pontos_do_form1(conteudo, incluir_pendencias=False)
+    prioritarios = sum(ponto['nivel'] == PRIORITARIA for ponto in pontos)
+    return {'prioritarios': prioritarios, 'atencao': len(pontos) - prioritarios} if pontos else None
