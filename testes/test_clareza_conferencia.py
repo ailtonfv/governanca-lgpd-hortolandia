@@ -146,7 +146,7 @@ class _EstruturaFluxo(HTMLParser):
             elemento['texto'] += data
 
 
-def test_fluxo_operacional_direto_em_todos_estados_sem_duplicar_historico(sessao):
+def test_fluxo_recolhido_em_todos_estados_sem_duplicar_historico(sessao):
     # Arrange: o mesmo Registro passa pelos estados existentes, sem regra nova.
     registro = _preparar(sessao, 'FLUXO-DIRETO')
     cliente = TestClient(app)
@@ -159,7 +159,10 @@ def test_fluxo_operacional_direto_em_todos_estados_sem_duplicar_historico(sessao
         fluxos = [e for e in estrutura.elementos if 'fluxo-conferencia-compacto' in e['attrs'].get('class', '').split()]
         assert len(fluxos) == 1
         fluxo = fluxos[0]
-        assert not any(e['tag'] == 'details' for e in fluxo['ancestrais'])
+        recolhiveis = [e for e in fluxo['ancestrais'] if e['tag'] == 'details']
+        assert len(recolhiveis) == 1
+        assert recolhiveis[0]['attrs'].get('id') == 'diagrama-conferencia-apa'
+        assert 'open' not in recolhiveis[0]['attrs']
         assert any(e['attrs'].get('aria-labelledby') == 'titulo-conferencia-interna-form1' for e in fluxo['ancestrais'])
         internos = [e for e in estrutura.elementos if any(a is fluxo for a in e['ancestrais'])]
         atual = [e for e in internos if e['attrs'].get('aria-current') == 'step']
