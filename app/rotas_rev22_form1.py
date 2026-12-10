@@ -105,10 +105,12 @@ def renderizar_bloco(request,registro_id,conta_id,bloco,conjunto,sessao,*,tentat
     if historico:
         historico['perguntas']=[p for p in historico['perguntas'] if p['id'] in defs and defs[p['id']]['block']==bloco]
         historico['conteudo']={k:v for k,v in historico.get('conteudo',{}).items() if (k=='participantes' and bloco==3) or (k=='destinatarios_10_2_1' and bloco==10)}
+    from app.pontos_atencao_form1 import contagem_pontos_de_risco
     from app.rev22_form1 import grupos_condicionais, pendencias_automaticas
     return paginas.TemplateResponse(request=request,name='form1_rev22.html',status_code=status,context=dict(
         grupos_condicionais=grupos_condicionais(campos), pendencias_automaticas=pendencias_automaticas(conteudo) if bloco==14 else [],
         iniciou=trabalho["iniciado"], aviso_apresentacao=aviso_apresentacao(conteudo),
+        pontos_de_risco=contagem_pontos_de_risco(conteudo),
         salvo_em=trabalho["ultimo"].ocorrido_em if trabalho["ultimo"] else None,
         nome_catalogo=(sessao.scalar(select(ObjetoCatalogo.nome_canonico).join(RegistroObjeto,RegistroObjeto.objeto_id==ObjetoCatalogo.id).where(RegistroObjeto.registro_id==registro_id,RegistroObjeto.papel=="PRINCIPAL",RegistroObjeto.ativo.is_(True))) or ""),
         erro_bloco=erro, conflito_versao=bool(erro and erro.startswith('Este bloco foi alterado em outra aba.')),

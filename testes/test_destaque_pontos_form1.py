@@ -59,3 +59,15 @@ def test_painel_sem_faixa_quando_so_r6(sessao):
     assert resposta.status_code == 200
     sem_faixa = resposta.text.split(f'id="cartao-registro-{so_r6}"', 1)[1].split('</article>', 1)[0]
     assert 'faixa-pontos-atencao' not in sem_faixa
+
+def test_faixa_no_topo_do_form1_aponta_ao_registro(sessao):
+    rid = _registro(sessao, 'FORM1-FAIXA', {'11.1': ['NUVEM_CONTA_GRATUITA_SETOR']})
+    resposta = ClienteAposApresentacao(app).get(f'/registros/{rid}/form1-rev22', params={
+        'conta_id': 'CONTA-G1', 'bloco': 11,
+    })
+
+    assert resposta.status_code == 200
+    assert 'class="faixa-pontos-atencao ponto-atencao"' in resposta.text
+    assert f'/registros/{rid}?conta_id=CONTA-G1#pontos-de-atencao' in unescape(resposta.text)
+    assert '1 ponto de atenção' in resposta.text
+    assert resposta.text.index('faixa-pontos-atencao') < resposta.text.index('regua-navegacao-blocos')
