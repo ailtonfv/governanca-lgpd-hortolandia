@@ -71,3 +71,31 @@ def test_faixa_no_topo_do_form1_aponta_ao_registro(sessao):
     assert f'/registros/{rid}?conta_id=CONTA-G1#pontos-de-atencao' in unescape(resposta.text)
     assert '1 ponto de atenção' in resposta.text
     assert resposta.text.index('faixa-pontos-atencao') < resposta.text.index('regua-navegacao-blocos')
+
+def test_registro_mostra_rotulos_curtos_links_separados_e_diagrama_recolhido(sessao):
+    from app.atividade_form1 import atividade_form1
+    from app.rev22_form1 import definicoes, salvar
+
+    categorias = definicoes()['5.1']['options']
+    codigo_deficiencia = next(codigo for codigo in categorias if codigo.startswith('Deficiência'))
+    rid = _registro(sessao, 'G-ROTULOS', {
+        '5.1': ['Dados de saúde', codigo_deficiencia], '4.1.1': ['Crianças'],
+    })
+    rascunho = sessao.get(RascunhoForm1Integral, rid)
+    assert salvar(sessao, comando_id='G-ROTULOS-SALVAR', conta_id='CONTA-G1', registro_id=rid, bloco=4,
+                  respostas={'4.1.1': ['Crianças']}, versao_lida=rascunho.versao_rascunho)['permitido']
+    sessao.commit()
+    assert atividade_form1(sessao, rid)['iniciado']
+    cliente = ClienteAposApresentacao(app, client=('127.0.0.1', 50000))
+    resposta = cliente.get(f'/registros/{rid}', params={'conta_id': 'CONTA-G1'})
+
+    assert resposta.status_code == 200
+    assert '(dados de saúde; deficiência ou TEA)' in resposta.text
+    assert re.search(r'data-cartilha-chave="CART-07".*?</li>\s*<li><a[^>]+data-cartilha-chave="CART-24"',
+                     resposta.text, re.S)
+    assert re.search(r'<details[^>]*id="diagrama-conferencia-apa"[^>]*>\s*<summary>Como funciona a conferência pelo APA</summary>', resposta.text)
+    diagrama, restante = resposta.text.split('id="diagrama-conferencia-apa"', 1)[1].split('</details>', 1)
+    assert 'open' not in diagrama.split('>', 1)[0]
+    assert 'Analisa a versão apresentada e decide.' in diagrama
+    assert 'O ARP pode apresentar' in restante
+    assert 'Apresentar ao APA para conferência</button>' in restante

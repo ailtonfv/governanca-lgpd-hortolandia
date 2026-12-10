@@ -1,5 +1,7 @@
 """Orientações calculadas por leitura do FORM 1 REV22."""
 
+import re
+
 from app.opcao_outro import selecionou_outro
 from app.rev22_form1 import LACRE, LACRES_HISTORICOS, ativa, definicoes
 
@@ -73,6 +75,11 @@ def ponto(codigo, titulo, texto, chaves, prioridade=False, faltantes=()):
             'nivel': PRIORITARIA if prioridade else ATENCAO, 'faltantes': faltantes}
 
 
+def _rotulo_sensivel_curto(rotulo):
+    curto = re.sub(r' \([^()]*\)', '', rotulo, count=1)
+    return curto[:1].lower() + curto[1:] if curto[1:2].islower() else curto
+
+
 def pontos_do_form1(conteudo, *, incluir_pendencias=True):
     catalogo = _catalogo_dos_pontos(conteudo)
     if catalogo is None:
@@ -97,7 +104,7 @@ def pontos_do_form1(conteudo, *, incluir_pendencias=True):
 
     pontos = []
     if sensiveis:
-        texto = (f'Este serviço trata dados pessoais sensíveis ({", ".join(sensiveis)}). '
+        texto = (f'Este serviço trata dados pessoais sensíveis ({"; ".join(_rotulo_sensivel_curto(rotulo) for rotulo in sensiveis)}). '
                  'A LGPD protege esses dados com cuidado redobrado (art. 5º, II, e art. 11). '
                  'Vale conferir se cada informação pedida é mesmo necessária e quem tem acesso a ela.')
         if menor:

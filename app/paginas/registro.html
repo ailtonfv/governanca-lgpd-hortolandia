@@ -307,7 +307,10 @@
 
       <h3 id="titulo-conferencia-interna-form1">Conferência interna pelo APA</h3>
       {% set fluxo = registro.form1_integral.fluxo_conferencia %}
-      <div class="area-somente-leitura"><p class="selo-somente-leitura">Somente leitura · situação da conferência</p>{% with fluxo_compacto=true %}{% include '_fluxo_conferencia.html' %}{% endwith %}</div>
+      <details class="area-somente-leitura" id="diagrama-conferencia-apa">
+        <summary>Como funciona a conferência pelo APA</summary>
+        {% with fluxo_compacto=true %}{% include '_fluxo_conferencia.html' %}{% endwith %}
+      </details>
       {% if registro.form1_integral.conferencia_interna %}
       <p class="aviso-leitura"><strong>FORM 1 aguardando conferência interna.</strong> A {{ registro.form1_integral.conferencia_interna.rotulo_apresentacao }} foi apresentada por {{ registro.form1_integral.conferencia_interna.solicitada_por }}.</p>
       <p class="ajuda">Este encaminhamento não é submissão, homologação, conclusão institucional nem envio à T.I.</p>

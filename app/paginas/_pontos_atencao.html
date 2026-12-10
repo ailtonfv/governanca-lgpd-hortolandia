@@ -11,9 +11,14 @@
       <strong class="selo-ponto-atencao">{{ ponto.nivel }}</strong> <strong>{{ ponto.titulo }}</strong>
       <p>{{ ponto.texto }}</p>
       {% with pendencias_pontos=ponto.faltantes %}{% include '_lista_pendencias_pontos.html' %}{% endwith %}
-      {% for link in links_pontos_atencao.get(ponto.codigo, ()) %}
-      <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" data-cartilha-chave="{{ link.chave }}">{{ link.rotulo }}</a>
-      {% endfor %}
+      {% set links = links_pontos_atencao.get(ponto.codigo, ()) %}
+      {% if links %}
+      <ul class="links-cartilha-ponto">
+        {% for link in links %}
+        <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" data-cartilha-chave="{{ link.chave }}">{{ link.rotulo }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
     </li>
     {% endfor %}
   </ul>

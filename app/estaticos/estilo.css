@@ -515,3 +515,5 @@ body:has(.barra-salvar-bloco){padding-bottom:7rem}
 
 .faixa-pontos-atencao { display: block; margin-block: .65rem; padding: .4rem .6rem; border: 1px solid var(--ponto-borda); border-left-width: .25rem; border-radius: .3rem; background: var(--ponto-fundo); color: #17212b; font-weight: 700; text-decoration: underline; }
 .faixa-pontos-atencao:hover, .faixa-pontos-atencao:focus-visible { color: #17212b; outline: 2px solid var(--ponto-borda); outline-offset: 2px; }
+
+.links-cartilha-ponto { display: grid; gap: .2rem; list-style: none; padding-left: 0; }
