@@ -33,27 +33,10 @@
   {% endif %}
 </section>
 
-{% if not modo_legado and (registro.pontos_atencao or registro.catalogo_pontos_nao_reconhecido) %}
-<section class="cartao" id="pontos-de-atencao" aria-labelledby="titulo-pontos-de-atencao">
-  <h2 id="titulo-pontos-de-atencao">Pontos de atenção</h2>
-  {% if registro.catalogo_pontos_nao_reconhecido %}
-  <p>Os pontos de atenção não puderam ser calculados porque a versão do catálogo deste FORM 1 não foi reconhecida.</p>
-  {% else %}
-  <p>Orientações para revisar as informações do levantamento.</p>
-  <ul class="lista-pontos-atencao">
-    {% for ponto in registro.pontos_atencao %}
-    <li data-regra="{{ ponto.codigo }}" class="quadro-ponto-atencao {{ 'ponto-prioritario' if ponto.nivel == 'Atenção prioritária' else 'ponto-atencao' }}">
-      <strong class="selo-ponto-atencao">{{ ponto.nivel }}</strong> <strong>{{ ponto.titulo }}</strong>
-      <p>{{ ponto.texto }}</p>
-      {% with pendencias_pontos=ponto.faltantes %}{% include '_lista_pendencias_pontos.html' %}{% endwith %}
-      {% for link in links_pontos_atencao.get(ponto.codigo, ()) %}
-      <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" data-cartilha-chave="{{ link.chave }}">{{ link.rotulo }}</a>
-      {% endfor %}
-    </li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-</section>
+{% if not modo_legado %}
+{% with pontos_atencao=registro.pontos_atencao, catalogo_pontos_nao_reconhecido=registro.catalogo_pontos_nao_reconhecido %}
+{% include '_pontos_atencao.html' %}
+{% endwith %}
 {% endif %}
 
 {{ faixa_ato(mensagem, ato_registrado, id='mensagem-registro', erro=erro, classe='mensagem-registro') }}

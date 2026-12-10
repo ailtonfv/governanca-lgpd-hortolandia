@@ -1524,8 +1524,9 @@ def consultar_conferencia_interna(
     sessao.commit()
     respostas = snapshot.conteudo.get("form1_integral", {}).get("respostas", {})
     conteudo_snapshot = snapshot.conteudo.get("form1_integral", {})
-    from app.pontos_atencao_form1 import aviso_pendencias, pendencias
-    faltantes = pendencias(conteudo_snapshot)
+    from app.cartilha_topicos import links_topicos
+    from app.pontos_atencao_form1 import catalogo_nao_reconhecido, pontos_do_form1
+    pontos = pontos_do_form1(conteudo_snapshot)
     catalogo = catalogo_efetivo(conteudo_snapshot)
     from app.rev22_form1 import respostas_conjuntos, blocos_com_respostas
     from sqlalchemy import select
@@ -1545,8 +1546,12 @@ def consultar_conferencia_interna(
             "registro": registro,
             "conferencia": conferencia,
             "snapshot": snapshot,
-            "pendencias_pontos": faltantes,
-            "aviso_perguntas_sem_resposta": aviso_pendencias(faltantes),
+            "pontos_atencao": pontos,
+            "catalogo_pontos_nao_reconhecido": catalogo_nao_reconhecido(conteudo_snapshot),
+            "links_pontos_atencao": {
+                ponto["codigo"]: links_topicos(request, conta_id, ponto["chaves"], registro_id)
+                for ponto in pontos
+            },
             "blocos_vazios": sorted(set(range(1, 15)) - blocos_com_respostas(conteudo_snapshot)) if "revisao_22" in conteudo_snapshot else None,
             "versao_estrutura": versao_estrutura(conteudo_snapshot),
             "extensao_medidas": conteudo_snapshot.get("extensao_medidas"),

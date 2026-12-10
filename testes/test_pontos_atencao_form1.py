@@ -130,7 +130,7 @@ def test_secao_ausente_sem_pontos(sessao):
     assert 'id="pontos-de-atencao"' not in resposta.text
 
 
-def test_r6_na_conferencia_usa_a_versao_apresentada_e_mantem_confirmacao(sessao):
+def test_conferencia_mostra_pontos_da_versao_apresentada_e_mantem_decisoes(sessao):
     from copy import deepcopy
     from app.main import app
     from app.modelos import RascunhoForm1Integral
@@ -147,8 +147,11 @@ def test_r6_na_conferencia_usa_a_versao_apresentada_e_mantem_confirmacao(sessao)
                   versao_lida=rascunho.versao_rascunho, **kwargs)['permitido']
     assert salvar(sessao, comando_id='R6-SALVAR', bloco=4, respostas={'4.1.1': ['Crianças']},
                   versao_lida=rascunho.versao_rascunho, **kwargs)['permitido']
+    assert salvar(sessao, comando_id='R6-SALVAR-SENSIVEL', bloco=5, respostas={'5.1': ['Dados genéticos']},
+                  versao_lida=rascunho.versao_rascunho, **kwargs)['permitido']
     assert _solicitar(sessao, registro, versao=rascunho.versao_rascunho)['permitido']
     atual = deepcopy(rascunho.conteudo)
+    atual['respostas']['5.1'] = ['Fotografia ou imagem']
     atual['respostas']['11.1'] = ['A confirmar']
     rascunho.conteudo = atual
     rascunho.lacre_conteudo = _lacre(atual)
@@ -158,6 +161,8 @@ def test_r6_na_conferencia_usa_a_versao_apresentada_e_mantem_confirmacao(sessao)
     resposta = cliente.get(f'/registros/{rid}/form1-integral/conferencia-interna',
                            params={'conta_id': 'CONTA-A1'})
     assert resposta.status_code == 200
-    assert 'id="aviso-perguntas-sem-resposta"' in resposta.text
-    assert 'F1-11.1' in resposta.text.split('id="aviso-perguntas-sem-resposta"', 1)[1].split('</section>', 1)[0]
-    assert 'Confirmar' in resposta.text
+    secao = resposta.text.split('id="pontos-de-atencao"', 1)[1].split('</section>', 1)[0]
+    assert 'data-regra="G"' in secao and 'Atenção prioritária' in secao
+    assert 'data-regra="R6"' in secao and 'F1-11.1' in secao
+    assert 'id="form-confirmar-conferencia"' in resposta.text
+    assert 'id="form-devolver"' in resposta.text
