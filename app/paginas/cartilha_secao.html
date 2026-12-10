@@ -16,7 +16,8 @@
 {% endmacro %}
 {% block conteudo %}
 <article class="cartao leitura-cartilha" aria-labelledby="titulo-cartilha">
-  <p class="sobretitulo">Cartilha LGPD · {{ edicao }} · 03/11/2026 · Consulta local</p>
+  {% set data_edicao = {'REV30.13': '03/11/2026', 'REV30.24': '27/11/2026', 'REV30.26': '07/12/2026'}.get(edicao) %}
+  <p class="sobretitulo">Cartilha LGPD · {{ edicao }}{% if data_edicao %} · {{ data_edicao }}{% endif %} · Consulta local</p>
   <h1 id="titulo-cartilha">{{ titulo_secao }}</h1>
   <p class="ajuda">Leitura da seção do documento original, com apresentação adaptada à tela. O arquivo original permanece inalterado. A orientação não altera respostas nem regras do formulário.</p>
   <p class="aviso">Para voltar ao FORM, feche esta aba (no × da aba ou com Ctrl+W).</p><button type="button" data-fechar-cartilha hidden>Fechar esta aba</button>
