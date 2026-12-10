@@ -16,7 +16,9 @@ def test_triagem_proposta_conteudo_confirmacao_e_historico(sessao,entrada):
     obj=entrar(sessao,entrada);avaliar(sessao,obj,5)
     ato(sessao,obj,'manifestar_dpo',conta='CONTA-E1',texto='Manifestação fictícia preservada')
     ato(sessao,obj,'propor_triagem',conta='CONTA-E1',resultado='elaborar',unidade_id=entrada.unidade_id,justificativa='Justificativa fictícia integral')
-    antes=deepcopy(estado(sessao,obj)); eventos=[(e.id,e.hash,e.conteudo) for e in sessao.scalars(select(Evento).where(Evento.cadeia_id==obj))]
+    antes = deepcopy(estado(sessao, obj))
+    eventos_da_cadeia = select(Evento).where(Evento.cadeia_id == obj).order_by(Evento.id)
+    eventos = [(e.id, e.hash, e.conteudo) for e in sessao.scalars(eventos_da_cadeia)]
     c=TestClient(app);dpo=pagina(c,obj,conta='CONTA-E1');beta=pagina(c,obj)
     assert dpo.status_code==beta.status_code==200
     assert 'name="acao" value="propor_triagem"' not in dpo.text
@@ -27,14 +29,15 @@ def test_triagem_proposta_conteudo_confirmacao_e_historico(sessao,entrada):
     assert beta.text.index('Justificativa fictícia integral')<beta.text.index('name="acao" value="confirmar_triagem"')
     assert 'Manifestação fictícia preservada' in beta.text
     assert estado(sessao,obj)==antes
-    assert [(e.id,e.hash,e.conteudo) for e in sessao.scalars(select(Evento).where(Evento.cadeia_id==obj))]==eventos
+    assert [(e.id, e.hash, e.conteudo) for e in sessao.scalars(eventos_da_cadeia)] == eventos
     ato(sessao,obj,'confirmar_triagem')
     for conta in ('CONTA-B1','CONTA-E1'):
         html=pagina(c,obj,conta=conta).text
         assert 'Triagem confirmada pela Secretaria e pelo DPO em' in html
         assert 'name="acao" value="propor_triagem"' not in html
         assert 'name="acao" value="confirmar_triagem"' not in html
-    assert [(e.id,e.hash,e.conteudo) for e in sessao.scalars(select(Evento).where(Evento.cadeia_id==obj,Evento.id<=eventos[-1][0]))]==eventos
+    eventos_anteriores = eventos_da_cadeia.where(Evento.id <= eventos[-1][0])
+    assert [(e.id, e.hash, e.conteudo) for e in sessao.scalars(eventos_anteriores)] == eventos
 
 def test_revisao_triagem_preenchida_e_filtro_salvamentos(sessao,entrada):
     obj=entrar(sessao,entrada);avaliar(sessao,obj)
