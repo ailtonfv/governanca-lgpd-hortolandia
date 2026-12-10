@@ -1,10 +1,10 @@
 """Carregamento autorizado. Não chama comandos, auditoria nem projeções gravadas."""
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from app.modelos import (Registro, ParticipacaoForm2, AtribuicaoForm1Integral,
     IdentidadeForms34, Evento, HistoricoConferenciaForm1Integral, ComplementoForm2,
-    VersaoForm1Integral)
+    VersaoForm1Integral, Designacao, Unidade)
 from app.fila_form2 import pessoa_ativa, unidades, autorizado
 from app.unidades_interface_form2 import secretarias_ativas
 from app.fluxo_forms34 import estado
@@ -26,8 +26,18 @@ def escopo_da_conta(sessao, conta):
     secretaria = unidades(sessao, pessoa.id, 'demo34_secretario')
     if secretaria:
         return Escopo('Secretário', frozenset(secretaria), None)
-    from app.continuidade_apa import unidades_em_que_e_apa_atual
-    secretaria = unidades_em_que_e_apa_atual(sessao, pessoa.id)
+    momento = datetime.now(timezone.utc)
+    secretaria = set(sessao.scalars(
+        select(Designacao.unidade_id).join(Unidade, Unidade.id == Designacao.unidade_id).where(
+            Designacao.pessoa_id == pessoa.id,
+            Designacao.papel == 'responsavel_registro',
+            Designacao.tipo_apa.in_(('titular', 'suplente')),
+            Designacao.ativa.is_(True),
+            Unidade.ativa.is_(True),
+            or_(Designacao.vigente_de.is_(None), Designacao.vigente_de <= momento),
+            or_(Designacao.vigente_ate.is_(None), Designacao.vigente_ate > momento),
+        )
+    ))
     if secretaria:
         return Escopo('APA', frozenset(secretaria), None)
     proprios = set()

@@ -164,6 +164,21 @@ def test_secretario_nao_acessa_outra_secretaria_por_url(sessao,entrada):
         assert TestClient(app).get('/dashboard/'+destino+'?conta_id='+SECRETARIO+'&secretaria=SECRETARIA-NAO-AUTORIZADA').status_code==403
 
 
+@pytest.mark.parametrize('conta', ['CONTA-A1', 'CONTA-F1'], ids=['titular', 'suplente'])
+def test_apa_acessa_dashboard_da_propria_secretaria(sessao, conta):
+    escopo = escopo_da_conta(sessao, conta)
+    assert escopo.perfil == 'APA'
+    assert escopo.unidades == {'UNID-NORTE'}
+    resposta = TestClient(app).get('/dashboard', params={'conta_id': conta, 'secretaria': 'UNID-NORTE'})
+    assert resposta.status_code == 200
+
+
+@pytest.mark.parametrize('conta', ['CONTA-A1', 'CONTA-F1'], ids=['titular', 'suplente'])
+def test_apa_nao_acessa_dashboard_de_outra_secretaria(sessao, conta):
+    resposta = TestClient(app).get('/dashboard', params={'conta_id': conta, 'secretaria': 'UNID-SUL'})
+    assert resposta.status_code == 403
+
+
 def test_arp_aal_restritos_e_perfis_globais(sessao,entrada):
     assert entrada.registro_id in escopo_da_conta(sessao,'CONTA-B1').registros
     for conta in ('CONTA-E1','CONTA-DEMO34-GAB','CONTA-DEMO34-RELAT','CONTA-DEMO34-VERIF'):
