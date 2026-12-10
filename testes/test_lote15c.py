@@ -21,6 +21,8 @@ def test_c212_detalhes_preservam_estrutura_anterior(sessao, antiga):
     pagina=c.get('/registros/'+reg['registro_id']+'?conta_id=CONTA-A1')
     assert pagina.status_code==200
     assert ('As respostas continuam guardadas.' in pagina.text)==antiga
+    aviso = 'Os pontos de atenção não puderam ser calculados porque a versão do catálogo deste FORM 1 não foi reconhecida.'
+    assert (aviso in pagina.text) == antiga
     sessao.expire_all()
     assert sessao.get(RascunhoForm1Integral,reg['registro_id']).conteudo==conteudo
 

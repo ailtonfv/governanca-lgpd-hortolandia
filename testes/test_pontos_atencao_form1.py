@@ -52,9 +52,16 @@ def test_r5_exige_divulgacao_e_categoria_de_midia_no_mesmo_conjunto():
 
     assert 'R5' not in pontos(conjuntos=blocos(('Sim', ['Nome']), ('Não', ['Vídeo'])))
     assert 'R5' not in pontos(conjuntos=blocos(('A confirmar', ['Voz ou áudio'])))
-    assert pontos(conjuntos=blocos(('Sim', ['Voz ou áudio'])))['R5']['nivel'] == ATENCAO
+    assert 'R5' not in pontos(conjuntos=blocos(('Em alguns casos', ['Fotografia ou imagem'])))
+    r5 = pontos(conjuntos=blocos(('Sim', ['Voz ou áudio'])))['R5']
+    assert r5['nivel'] == ATENCAO
+    assert r5['titulo'] == 'Divulgação de imagem, vídeo ou voz'
+    assert r5['texto'] == (
+        'O serviço divulga imagem, vídeo ou voz de pessoas. Vale conferir se as pessoas foram informadas e, '
+        'no caso de crianças e adolescentes, se há autorização do responsável.'
+    )
     assert pontos({'4.1.1': ['Adolescentes']},
-                  conjuntos=blocos(('Em alguns casos', ['Fotografia ou imagem'])))['R5']['nivel'] == PRIORITARIA
+                  conjuntos=blocos(('Sim', ['Fotografia ou imagem'])))['R5']['nivel'] == PRIORITARIA
 
 
 def test_r6_conta_so_ativas_editaveis_e_complementos_em_branco():

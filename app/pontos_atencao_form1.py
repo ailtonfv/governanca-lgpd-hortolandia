@@ -11,10 +11,16 @@ SEM_CONTROLE_FISICO = 'Documentos ou prontuários ficam em armários, estantes o
 IMAGEM_VIDEO_VOZ = {'Fotografia ou imagem', 'Vídeo', 'Voz ou áudio'}
 
 
+def catalogo_nao_reconhecido(conteudo):
+    if 'revisao_22' not in conteudo:
+        return False
+    lacre = (conteudo['revisao_22'] or {}).get('catalogo_sha256')
+    return not isinstance(lacre, str) or lacre not in LACRES_HISTORICOS | {LACRE}
+
+
 def _catalogo_dos_pontos(conteudo):
-    lacre = ((conteudo or {}).get('revisao_22') or {}).get('catalogo_sha256')
-    if lacre in LACRES_HISTORICOS or lacre == LACRE:
-        return definicoes(lacre)
+    if conteudo and 'revisao_22' in conteudo and not catalogo_nao_reconhecido(conteudo):
+        return definicoes(conteudo['revisao_22']['catalogo_sha256'])
     return None
 
 
@@ -84,7 +90,7 @@ def pontos_do_form1(conteudo):
     exposicao = respostas.get('13.1') or []
     conjuntos10 = conteudo.get('conjuntos_rev22', {}).get('10', [])
     divulga = any(
-        r.get('10.8') in ('Sim', 'Em alguns casos')
+        r.get('10.8') == 'Sim'
         and IMAGEM_VIDEO_VOZ.intersection(r.get('10.4') or [])
         for conjunto in conjuntos10 if (r := conjunto.get('respostas', {}))
     )
@@ -115,9 +121,8 @@ def pontos_do_form1(conteudo):
             'Armário com a chave na porta equivale a armário aberto. Vale conferir, espaço por espaço, onde fica a '
             'chave e quem tem acesso.', ('CART-41',)))
     if divulga:
-        pontos.append(ponto('R5', 'Divulgação de dados pessoais',
-            'O levantamento indica divulgação pública de dados pessoais, e entre os dados enviados ou disponibilizados '
-            'há imagem, vídeo ou voz. Vale conferir o que de fato é divulgado, se as pessoas foram informadas e, '
+        pontos.append(ponto('R5', 'Divulgação de imagem, vídeo ou voz',
+            'O serviço divulga imagem, vídeo ou voz de pessoas. Vale conferir se as pessoas foram informadas e, '
             'no caso de crianças e adolescentes, se há autorização do responsável.', ('CART-23',), menor))
     faltantes = pendencias(conteudo, catalogo)
     if faltantes:

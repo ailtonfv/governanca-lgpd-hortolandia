@@ -1615,8 +1615,10 @@ def carregar_registro(sessao, conta_id, registro_id):
     }
     from app.etapa_registro import etapa_atual
     resumo['etapa_atual'] = etapa_atual(sessao, registro, conta_id, resumo['form1_integral']['fluxo_conferencia'])
-    from app.pontos_atencao_form1 import pontos_do_form1
-    resumo['pontos_atencao'] = pontos_do_form1(rascunho_integral.conteudo if rascunho_integral else {})
+    from app.pontos_atencao_form1 import catalogo_nao_reconhecido, pontos_do_form1
+    conteudo_pontos = rascunho_integral.conteudo if rascunho_integral else {}
+    resumo['pontos_atencao'] = pontos_do_form1(conteudo_pontos)
+    resumo['catalogo_pontos_nao_reconhecido'] = catalogo_nao_reconhecido(conteudo_pontos)
     return identidade, resumo
 
 
