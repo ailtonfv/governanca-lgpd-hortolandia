@@ -29,8 +29,9 @@ A regra central é **"ninguém valida o próprio trabalho"**. A aceitação do r
 
 - **Os quatro FORMs e o dashboard** funcionam em demonstração.
 - **Pontos de atenção:** orientações no Registro sobre dados declarados e perguntas sem resposta no FORM 1.
+  - Quadros por nível no Registro e na conferência do APA, e faixas no Painel e no FORM 1.
 - **Cartilha LGPD REV30.26:** cada bloco abre o tópico correspondente da Cartilha. São 54 associações conferidas.
-- **Testes:** 1.441 casos, 1.439 aprovados, 0 falhas, 0 erros, 1 ignorado e 1 xfail em 10/12/2026, na branch `lote-20-carga-form1`.
+- **Testes:** 1.447 casos, 1.444 aprovados, 1 falha na comparação do histórico da triagem do FORM 3, 0 erros, 1 ignorado e 1 xfail em 10/12/2026, na branch `lote-20-carga-form1`.
   - Para reproduzir a bateria, são necessários os catálogos privados do pacote restrito, indicados pelas variáveis de ambiente descritas em [Instalação e execução](docs/operacao/INSTALACAO.md).
 - **Base da demonstração:** 11 casos reais do Inventário de Dados:
   - 10 casos respondidos pelas Secretarias;
