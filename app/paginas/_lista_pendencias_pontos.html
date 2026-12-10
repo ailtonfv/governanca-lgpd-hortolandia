@@ -1,0 +1,11 @@
+{% if pendencias_pontos %}
+<details>
+  <summary>Ver perguntas sem resposta ({{ pendencias_pontos|length }})</summary>
+  <ul>
+    {% for item in pendencias_pontos %}
+    <li><strong>{{ item.codigo }}{% if item.conjunto %} · Conjunto {{ item.conjunto }}{% endif %}</strong>
+      — {{ item.pergunta }} <small>({{ item.motivo }})</small></li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}

@@ -667,6 +667,7 @@ def detalhe_registro(
         return paginas.TemplateResponse(request=request,name='registro_reduzido.html',
             context=dict(conta_id=conta_id,cartao=cartao_reduzido_registro(sessao,conta_id,registro_id)))
     from sqlalchemy import select
+    from app.cartilha_topicos import links_topicos
     from app.modelos import AvisoDpo, ParticipacaoForm2, Pessoa, Unidade
     participacao_principal = sessao.scalar(select(ParticipacaoForm2).where(
         ParticipacaoForm2.registro_id == registro_id, ParticipacaoForm2.tipo == "principal",
@@ -682,6 +683,10 @@ def detalhe_registro(
             "mensagem": mensagem,
             "ato_registrado": ato_registrado(sessao, request.query_params.get("ato"), conta_id, registro_id=registro_id) if mensagem and not erro else None,
             "erro": erro,
+            "links_pontos_atencao": {
+                p["codigo"]: links_topicos(request, conta_id, p["chaves"], registro_id)
+                for p in registro["pontos_atencao"]
+            },
             "ingresso_na_fila": participacao_principal.entrada_em if participacao_principal else None,
             "dpo_comunicado": bool(participacao_principal and sessao.scalar(select(AvisoDpo.id).where(
                 AvisoDpo.participacao_id == participacao_principal.id, AvisoDpo.tipo == "ciencia").limit(1))),
@@ -1519,6 +1524,8 @@ def consultar_conferencia_interna(
     sessao.commit()
     respostas = snapshot.conteudo.get("form1_integral", {}).get("respostas", {})
     conteudo_snapshot = snapshot.conteudo.get("form1_integral", {})
+    from app.pontos_atencao_form1 import aviso_pendencias, pendencias
+    faltantes = pendencias(conteudo_snapshot)
     catalogo = catalogo_efetivo(conteudo_snapshot)
     from app.rev22_form1 import respostas_conjuntos, blocos_com_respostas
     from sqlalchemy import select
@@ -1538,6 +1545,8 @@ def consultar_conferencia_interna(
             "registro": registro,
             "conferencia": conferencia,
             "snapshot": snapshot,
+            "pendencias_pontos": faltantes,
+            "aviso_perguntas_sem_resposta": aviso_pendencias(faltantes),
             "blocos_vazios": sorted(set(range(1, 15)) - blocos_com_respostas(conteudo_snapshot)) if "revisao_22" in conteudo_snapshot else None,
             "versao_estrutura": versao_estrutura(conteudo_snapshot),
             "extensao_medidas": conteudo_snapshot.get("extensao_medidas"),

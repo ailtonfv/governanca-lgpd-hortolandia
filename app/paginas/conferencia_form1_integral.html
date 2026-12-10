@@ -18,6 +18,14 @@
   </dl>
 </section>
 
+{% if conferencia_pendente and aviso_perguntas_sem_resposta %}
+<section class="cartao" id="aviso-perguntas-sem-resposta" aria-labelledby="titulo-aviso-perguntas">
+  <h2 id="titulo-aviso-perguntas">Atenção · Perguntas sem resposta</h2>
+  <p>{{ aviso_perguntas_sem_resposta }}</p>
+  {% include '_lista_pendencias_pontos.html' %}
+</section>
+{% endif %}
+
 <details class="form1 percurso-conferencia-cartao" open>
   <summary>Situação atual e percurso da conferência interna</summary>
   {% with ocultar_numeros_versao=true %}{% include '_fluxo_conferencia.html' %}{% endwith %}

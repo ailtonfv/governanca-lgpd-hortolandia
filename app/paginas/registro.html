@@ -33,6 +33,25 @@
   {% endif %}
 </section>
 
+{% if not modo_legado and registro.pontos_atencao %}
+<section class="cartao" id="pontos-de-atencao" aria-labelledby="titulo-pontos-de-atencao">
+  <h2 id="titulo-pontos-de-atencao">Pontos de atenção</h2>
+  <p>Orientações para revisar as informações do levantamento.</p>
+  <ul>
+    {% for ponto in registro.pontos_atencao %}
+    <li data-regra="{{ ponto.codigo }}">
+      <strong>{{ ponto.nivel }} · {{ ponto.titulo }}</strong>
+      <p>{{ ponto.texto }}</p>
+      {% with pendencias_pontos=ponto.faltantes %}{% include '_lista_pendencias_pontos.html' %}{% endwith %}
+      {% for link in links_pontos_atencao.get(ponto.codigo, ()) %}
+      <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" data-cartilha-chave="{{ link.chave }}">{{ link.rotulo }}</a>
+      {% endfor %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {{ faixa_ato(mensagem, ato_registrado, id='mensagem-registro', erro=erro, classe='mensagem-registro') }}
 
 {% if not modo_legado %}

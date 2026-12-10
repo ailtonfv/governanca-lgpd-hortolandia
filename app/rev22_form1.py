@@ -157,8 +157,9 @@ def respostas_conjuntos(conteudo):
                         'respondida':True,'conjunto':indice,'conjunto_id':row['id']})
     return itens
 
-def ativa(key, respostas):
-    q=definicoes()[key]
+def ativa(key, respostas, *, catalogo=None):
+    catalogo = definicoes() if catalogo is None else catalogo
+    q = catalogo[key]
     def tem(k, choices):
         v=respostas.get(k,[]); v=v if isinstance(v,list) else [v]
         return any(x in choices for x in v)
@@ -175,7 +176,7 @@ def ativa(key, respostas):
     if key.startswith(('OUV.','ESIC.')):
         conditions=[c for c in conditions if isinstance(c,(list,tuple)) and c[0]!='2.1'] if conditions and not isinstance(conditions[0],str) else []
     if conditions and isinstance(conditions[0],str):conditions=[conditions]
-    return all(tem(k,choices) and (k==key or ativa(k,respostas)) for k,choices in conditions)
+    return all(tem(k,choices) and (k==key or ativa(k,respostas,catalogo=catalogo)) for k,choices in conditions)
 
 def validar(q,v):
     if v in (None,'',[]):return None
