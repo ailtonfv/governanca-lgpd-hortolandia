@@ -1,8 +1,8 @@
-# Sistema Municipal de Governança LGPD — Prefeitura de Hortolândia
+# ZeloDados — Sistema Municipal de Governança e Proteção de Dados
 
-Prova de conceito desenvolvida pela Secretaria de Planejamento Urbano e Gestão Estratégica e entregue à Secretaria de Tecnologia e Inovação por termo de transferência.
+Prova de conceito da Prefeitura de Hortolândia, desenvolvida pela Secretaria de Planejamento Urbano e Gestão Estratégica. É uma proposta do Encarregado de Dados, para avaliação da Secretaria de T.I.
 
-> **Regra dos dados deste repositório.** Aqui ficam só o código, os testes com dados sintéticos e a documentação pública. Nunca entram CPF, senhas, matrículas, nomes de munícipes, a planilha do Inventário de Dados, os catálogos privados, a Cartilha em Word ou o Documento-Mestre. Esses materiais formam o **pacote restrito**, entregue à TI fora do Git.
+> **Regra dos dados deste repositório.** Aqui ficam só o código, os testes com dados sintéticos e a documentação pública. Nunca entram CPF, senhas, matrículas, nomes de munícipes, a planilha do Inventário de Dados, os catálogos privados, a Cartilha em Word ou o Documento-Mestre. Esses materiais formam o **pacote restrito**, mantido fora do Git.
 
 ## Para que serve
 
@@ -25,11 +25,12 @@ O sistema reúne esse trabalho num **Registro LGPD** para cada serviço, process
 
 A regra central é **"ninguém valida o próprio trabalho"**. A aceitação do risco cabe ao Secretário até a faixa Alto e ao Prefeito na faixa Crítico.
 
-## Situação em 05/12/2026
+## Situação em 10/12/2026
 
 - **Os quatro FORMs e o dashboard** funcionam em demonstração.
-- **Cartilha LGPD REV30.24:** cada bloco abre o tópico correspondente da Cartilha. São 54 associações conferidas.
-- **Testes:** 1423 aprovados, 1 xfail e 1 ignorado, 2 falhas em análise, na branch `lote-20-carga-form1`.
+- **Pontos de atenção:** orientações no Registro sobre dados declarados e perguntas sem resposta no FORM 1.
+- **Cartilha LGPD REV30.26:** cada bloco abre o tópico correspondente da Cartilha. São 54 associações conferidas.
+- **Testes:** 1.441 casos, 1.439 aprovados, 0 falhas, 0 erros, 1 ignorado e 1 xfail em 10/12/2026, na branch `lote-20-carga-form1`.
   - Para reproduzir a bateria, são necessários os catálogos privados do pacote restrito, indicados pelas variáveis de ambiente descritas em [Instalação e execução](docs/operacao/INSTALACAO.md).
 - **Base da demonstração:** 11 casos reais do Inventário de Dados:
   - 10 casos respondidos pelas Secretarias;
@@ -40,8 +41,12 @@ A regra central é **"ninguém valida o próprio trabalho"**. A aceitação do r
 
 ## Branches
 
-- `main` está em `ec9a703` até a entrega. Haverá **um único merge** no congelamento, com a etiqueta `entrega-15-12`.
-- O trabalho recente está nos branches `lote-16-pente-fino` a `lote-20-carga-form1`, um partindo do outro.
+- `main` está em `ec9a703`.
+- A versão da vistoria está na branch `lote-20-carga-form1`. As branches `lote-16-pente-fino` a `lote-19-preparo-carga` registram etapas anteriores.
+
+## Documentos de arquitetura
+
+Os SADs 00 a 09 serão publicados depois de revisão. Hoje só o SAD 10 está no repositório.
 
 ## Como instalar e testar
 
