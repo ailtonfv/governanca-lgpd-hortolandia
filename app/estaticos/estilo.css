@@ -506,3 +506,9 @@ body:has(.barra-salvar-bloco){padding-bottom:7rem}
 .agrupamento-perguntas34>legend{display:block;margin-bottom:1rem}
 
 .resposta-leitura34{white-space:pre-wrap;color:#172b3a}.pendencia-resposta34{display:inline-block;background:#fff4d5;color:#513b00;border:1px solid #a87900;border-radius:.3rem;padding:.15rem .5rem;font-weight:700}
+
+.lista-pontos-atencao { display: grid; gap: .75rem; list-style: none; padding-left: 0; }
+.ponto-prioritario { --ponto-borda: #a32836; --ponto-fundo: #fff7f8; --ponto-selo: #922634; --ponto-texto-selo: #fff; }
+.ponto-atencao { --ponto-borda: #956100; --ponto-fundo: #fffaf0; --ponto-selo: #ffdf92; --ponto-texto-selo: #422b00; }
+.quadro-ponto-atencao { border: 2px solid var(--ponto-borda); border-radius: .45rem; background: var(--ponto-fundo); padding: .8rem 1rem; }
+.selo-ponto-atencao { display: inline-block; border-radius: .25rem; margin-right: .35rem; padding: .15rem .4rem; background: var(--ponto-selo); color: var(--ponto-texto-selo); }

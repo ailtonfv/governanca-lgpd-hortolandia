@@ -40,10 +40,10 @@
   <p>Os pontos de atenção não puderam ser calculados porque a versão do catálogo deste FORM 1 não foi reconhecida.</p>
   {% else %}
   <p>Orientações para revisar as informações do levantamento.</p>
-  <ul>
+  <ul class="lista-pontos-atencao">
     {% for ponto in registro.pontos_atencao %}
-    <li data-regra="{{ ponto.codigo }}">
-      <strong>{{ ponto.nivel }} · {{ ponto.titulo }}</strong>
+    <li data-regra="{{ ponto.codigo }}" class="quadro-ponto-atencao {{ 'ponto-prioritario' if ponto.nivel == 'Atenção prioritária' else 'ponto-atencao' }}">
+      <strong class="selo-ponto-atencao">{{ ponto.nivel }}</strong> <strong>{{ ponto.titulo }}</strong>
       <p>{{ ponto.texto }}</p>
       {% with pendencias_pontos=ponto.faltantes %}{% include '_lista_pendencias_pontos.html' %}{% endwith %}
       {% for link in links_pontos_atencao.get(ponto.codigo, ()) %}
