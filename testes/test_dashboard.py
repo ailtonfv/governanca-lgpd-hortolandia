@@ -172,6 +172,18 @@ def test_arp_aal_restritos_e_perfis_globais(sessao,entrada):
     assert TestClient(app).get('/dashboard?conta_id=CONTA-INEXISTENTE').status_code==403
 
 
+def test_lista_de_ativos_mostra_a_etapa_e_situacao_do_registro(sessao):
+    from testes.test_conferencia_interna_form1_integral_8ac import _preparar, _salvar_para_apresentar
+
+    registro = _preparar(sessao, 'ATIVOS-FORM1')
+    _salvar_para_apresentar(sessao, registro)
+    resposta = TestClient(app).get('/dashboard', params={'conta_id': 'CONTA-A1', 'lista': 'ativos'})
+    assert resposta.status_code == 200
+    linha = resposta.text.split('<tbody>', 1)[1].split('</tbody>', 1)[0]
+    assert '<td>FORM 1</td>' in linha
+    assert '<td>Em preenchimento</td>' in linha
+
+
 def test_filtros_etapa_faixa_datas_e_segmentos_exclusivos(sessao,dados):
     escopo=dados['escopo']
     f=c.filtrar(dados,escopo,{'faixa':'Moderado'})

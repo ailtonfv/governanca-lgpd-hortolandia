@@ -115,6 +115,18 @@ def dashboard(request:Request,tela:str='abertura',conta_id:str='CONTA-B1'):
                 indices[pessoal['chave']]=pessoal;atencao_perfil=[pessoal]
             if lista and lista not in indices:raise HTTPException(404,'Indicador indisponível neste escopo.')
             selecao=indices.get(lista)
+            if lista == 'ativos':
+                from app.consultas_interface import projetar_fluxo_conferencia
+                from app.etapa_registro import etapa_atual
+
+                registros = {r.id: r for r in dados['registros']}
+                for linha in selecao['lista']:
+                    registro = registros[linha['id']]
+                    fluxo = projetar_fluxo_conferencia(sessao, registro.id, registro.unidade_principal_atual_id)
+                    etapa = etapa_atual(sessao, registro, conta_id, fluxo)
+                    form = etapa['form']
+                    linha.update(item=f'FORM {form}' if isinstance(form, int) else form,
+                                 situacao=etapa['situacao'])
             # A lista que compõe cada fila mantém somente metadados, mesmo nos perfis globais.
             pagina=max(0,int(request.query_params.get('pagina','0')))
             arts=indices['aprendizados']['lista'];pagina=min(pagina,max(0,len(arts)-1))
