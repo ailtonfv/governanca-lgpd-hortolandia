@@ -174,7 +174,7 @@
   {% endif %}
   {% if not registro.etapa_atual.form1_confirmado %}<p>Você pode salvar e continuar depois, mesmo incompleto.</p>
   <p>Quando terminar, apresente ao APA. A versão apresentada fica guardada como estava.</p>{% endif %}
-  <p>Versão de trabalho: {{ registro.form1_integral.fluxo_conferencia.salvamentos }} salvamentos.</p>
+  <p>{% if registro.form1_integral.rascunho %}Versão de trabalho: {{ registro.form1_integral.rascunho.versao }} · {% endif %}{{ registro.form1_integral.fluxo_conferencia.salvamentos }} salvamentos.</p>
 
   {% if not registro.form1_integral.pode_editar %}
   <div class="area-somente-leitura modo-consulta-form1" role="note">

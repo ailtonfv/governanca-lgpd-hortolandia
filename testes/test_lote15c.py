@@ -87,7 +87,7 @@ def test_c201_c203_c205_c206_cartoes_e_nome(sessao):
     assert 'de 14 com respostas' in card and 'Como funciona o FORM 1' in card
     assert 'resumo-conferencia-cartao' not in card and 'providencia-registro' not in card
     detalhe=c.get('/registros/'+reg['registro_id']+'?conta_id=CONTA-G1').text
-    assert 'Versão de trabalho: 1 salvamentos.' in detalhe
+    assert re.search(r'Versão de trabalho: \d+ · 1 salvamentos\.', detalhe)
     assert 'Rascunho e apresentação:' not in detalhe
     instrumentos=detalhe[detalhe.index('id="instrumentos-registro"'):]
     assert url+'?conta_id=CONTA-G1' in instrumentos and 'Ir ao preenchimento' in instrumentos

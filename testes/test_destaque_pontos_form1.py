@@ -99,3 +99,33 @@ def test_registro_mostra_rotulos_curtos_links_separados_e_diagrama_recolhido(ses
     assert 'Analisa a versão apresentada e decide.' in diagrama
     assert 'O ARP pode apresentar' in restante
     assert 'Apresentar ao APA para conferência</button>' in restante
+
+def test_painel_e_registro_usam_inicio_do_preenchimento_mesmo_apos_outro_salvamento(sessao, monkeypatch):
+    from datetime import datetime, timezone
+    from types import SimpleNamespace
+    from app.atividade_form1 import atividade_form1
+    from app.consultas_interface import carregar_painel, carregar_registro
+    from app.rev22_form1 import salvar
+
+    rid = _registro(sessao, 'DATAS', {})
+    rascunho = sessao.get(RascunhoForm1Integral, rid)
+    for n in range(1, 3):
+        assert salvar(sessao, comando_id=f'DATAS-SALVAR-{n}', conta_id='CONTA-G1', registro_id=rid,
+                      bloco=4, respostas={'4.1.1': ['Crianças']},
+                      versao_lida=rascunho.versao_rascunho)['permitido']
+    sessao.commit()
+    atividade = atividade_form1(sessao, rid)
+    inicio = datetime(2026, 11, 18, tzinfo=timezone.utc)
+    ultimo = datetime(2026, 11, 20, tzinfo=timezone.utc)
+    atividade['primeiro'] = SimpleNamespace(ocorrido_em=inicio)
+    atividade['ultimo'] = SimpleNamespace(ocorrido_em=ultimo)
+    monkeypatch.setattr('app.atividade_form1.atividade_form1', lambda *_: atividade)
+
+    painel = carregar_painel(sessao, 'CONTA-A1')
+    _, registro = carregar_registro(sessao, 'CONTA-A1', rid)
+
+    cartao = next(item for item in painel['registros'] if item['id'] == rid)
+    assert cartao['fluxo_conferencia']['desde'] == inicio
+    assert registro['etapa_atual']['desde'] == inicio
+    assert registro['form1_integral']['fluxo_conferencia']['ultima_atividade'][0] == ultimo
+    assert registro['form1_integral']['rascunho']['versao'] != registro['form1_integral']['fluxo_conferencia']['salvamentos']
