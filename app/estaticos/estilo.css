@@ -513,7 +513,10 @@ body:has(.barra-salvar-bloco){padding-bottom:7rem}
 .quadro-ponto-atencao { border: 2px solid var(--ponto-borda); border-radius: .45rem; background: var(--ponto-fundo); padding: .8rem 1rem; }
 .selo-ponto-atencao { display: inline-block; border-radius: .25rem; margin-right: .35rem; padding: .15rem .4rem; background: var(--ponto-selo); color: var(--ponto-texto-selo); }
 
-.faixa-pontos-atencao { display: block; margin-block: .65rem; padding: .4rem .6rem; border: 1px solid var(--ponto-borda); border-left-width: .25rem; border-radius: .3rem; background: var(--ponto-fundo); color: #17212b; font-weight: 700; text-decoration: underline; }
+.faixa-pontos-atencao { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-block: .65rem; padding: .4rem .6rem; border: 1px solid var(--ponto-borda); border-left-width: .25rem; border-radius: .3rem; background: var(--ponto-fundo); color: #17212b; font-weight: 700; text-decoration: none; }
+.selo-contagem-pontos { display: inline-block; border: 1px solid; border-radius: .25rem; padding: .15rem .4rem; text-decoration: underline; }
+.selo-contagem-prioritaria { border-color: #a32836; background: #922634; color: #fff; }
+.selo-contagem-atencao { border-color: #956100; background: #ffdf92; color: #422b00; }
 .faixa-pontos-atencao:hover, .faixa-pontos-atencao:focus-visible { color: #17212b; outline: 2px solid var(--ponto-borda); outline-offset: 2px; }
 
 .links-cartilha-ponto { display: grid; gap: .2rem; list-style: none; padding-left: 0; }

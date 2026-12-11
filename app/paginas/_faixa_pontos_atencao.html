@@ -3,7 +3,7 @@
 {% set atencao = pontos_de_risco.atencao %}
 <a class="faixa-pontos-atencao {{ 'ponto-prioritario' if prioritarios else 'ponto-atencao' }}" href="{{ url_registro }}#pontos-de-atencao">
   <span aria-hidden="true">⚠</span>
-  {% if prioritarios %}{{ prioritarios }} {{ 'ponto' if prioritarios == 1 else 'pontos' }} de atenção prioritária{% endif %}
-  {% if prioritarios and atencao %} · {{ atencao }} de atenção{% elif atencao %}{{ atencao }} {{ 'ponto' if atencao == 1 else 'pontos' }} de atenção{% endif %}
+  {% if prioritarios %}<span class="selo-contagem-pontos selo-contagem-prioritaria">{{ prioritarios }} de atenção prioritária</span>{% endif %}
+  {% if atencao %}<span class="selo-contagem-pontos selo-contagem-atencao">{{ atencao }} de atenção</span>{% endif %}
 </a>
 {% endif %}
