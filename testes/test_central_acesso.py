@@ -24,7 +24,7 @@ def test_entrada_sem_listagem_identifica_apa_e_reserva_planejados():
     assert 'name="arp_id"' not in pagina.text and 'name="apa_id"' not in pagina.text
     assert '<label for="conta_id">Selecionar servidor por matrícula</label>' in pagina.text
     assert 'type="submit">Entrar como este servidor</button>' in pagina.text
-    assert 'A troca de servidor fictício é exclusiva da demonstração.' in pagina.text
+    assert 'A troca de servidor fictício e a indicação dos Registros são exclusivas da demonstração' in pagina.text
     usuarios = dict(pagina.context["usuarios_demonstracao"])
     assert len(usuarios) == 8
     assert "DPO" in usuarios["CONTA-E1"] and "Curador" in usuarios["CONTA-D1"]
@@ -62,9 +62,12 @@ def test_atalhos_da_central_por_papel_vigente(sessao):
     assert "APA em exercício na Secretaria" not in central.text
     painel_dpo = cliente.get("/form2/painel-dpo?conta_id=CONTA-E1")
     assert 'id="painel-dpo"' in painel_dpo.text and 'data-grupo-dpo="aguardando_dpo"' in painel_dpo.text
+    assert "Acompanhamento dos Registros comunicados ao DPO e das manifestações solicitadas." in painel_dpo.text
+    assert "A participação ocorre pela fila da unidade executora" not in painel_dpo.text
     cobertura = painel_dpo.context["cobertura"]
     assert len(cobertura) == 18 and all("Governança de proteção" not in u["nome"] for u in cobertura)
     assert "Outras 18 unidades sem ingresso" in painel_dpo.text
+    assert re.search(r'<details><summary>Outras 18 unidades sem ingresso</summary><ul><li>[^<]+</li>', painel_dpo.text)
     aal = Designacao(pessoa_id="PESSOA-E", unidade_id="UNID-NORTE", papel="aal_form2", ativa=True)
     sessao.add(aal)
     sessao.commit()
@@ -202,6 +205,10 @@ def test_selecao_recorta_cartoes_contadores_e_comando_de_abertura(sessao):
     entrada = cliente.get("/?conta_id=CONTA-A1")
     assert entrada.url.path == "/central"
     assert entrada.text.count('type="radio"') == 2
+    opcoes = dict(entrada.context["usuarios_demonstracao"])
+    assert norte["codigo_lgpd"].rsplit("-", 1)[-1] in opcoes["CONTA-A1"]
+    assert sul["codigo_lgpd"].rsplit("-", 1)[-1] in opcoes["CONTA-A1"]
+    assert "APA titular · ARP" in opcoes["CONTA-A1"]
     assert 'for="secretaria-1"' in entrada.text and 'id="secretaria-1"' in entrada.text
     for unidade, presente, ausente, pode_abrir in [
         ("UNID-NORTE", norte, sul, True), ("UNID-SUL", sul, norte, False)

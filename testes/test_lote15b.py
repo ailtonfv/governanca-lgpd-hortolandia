@@ -102,7 +102,7 @@ def test_c180_c182_c185_cartilha_em_todos_blocos_isolada(sessao,documento_integr
         assert link, bloco
         pagina=c.get(unescape(link.group(1)))
         assert pagina.status_code==200
-        assert 'Para voltar ao FORM, feche esta aba (no × da aba ou com Ctrl+W).' in pagina.text
+        assert pagina.text.count('<strong>Para voltar ao ZeloDados, feche esta aba</strong>') == 2
         assert "img-src 'self' data:" in pagina.headers['content-security-policy']
         links=re.findall(r'<a[^>]+href="([^"]+)"',pagina.text)
         assert not any(a.startswith(('/central','/registros','/form')) for a in links)

@@ -113,7 +113,7 @@ def test_c207_c210_c211_grupos_e_pendencias(sessao):
 def test_c209_cartilha_explicita_como_fechar(sessao,documento_local):
     reg,c,url=abrir(sessao)
     html=c.get('/registros/'+reg['registro_id']+'/cartilha/REV30.13/levantamento?conta_id=CONTA-G1').text
-    assert html.count('Para voltar ao FORM, feche esta aba (no × da aba ou com Ctrl+W).')==2
+    assert html.count('<p class="aviso"><strong>Para voltar ao ZeloDados, feche esta aba</strong> (no × da aba ou com Ctrl+W).</p>')==2
 
 
 def test_c207_agrupa_mesma_condicao_sem_contar_abertas():

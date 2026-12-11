@@ -46,7 +46,10 @@ def test_faixa_do_painel_conta_risco_sem_r6(sessao):
 
     assert resposta.status_code == 200
     cartao = resposta.text.split(f'id="cartao-registro-{com_risco}"', 1)[1].split('</article>', 1)[0]
-    assert re.search(r'2 pontos de atenção prioritária\s*· 1 de atenção', cartao)
+    assert 'class="faixa-pontos-atencao ponto-prioritario"' in cartao
+    assert '<span class="selo-contagem-pontos selo-contagem-prioritaria">2 de atenção prioritária</span>' in cartao
+    assert '<span class="selo-contagem-pontos selo-contagem-atencao">1 de atenção</span>' in cartao
+    assert re.search(r'<p><strong>Etapa atual:</strong>.*?</p>\s*<p><strong>Responsável pela próxima etapa:</strong>', cartao, re.S)
     assert f'/registros/{com_risco}?conta_id=CONTA-A1#pontos-de-atencao' in unescape(cartao)
 
 
@@ -69,7 +72,9 @@ def test_faixa_no_topo_do_form1_aponta_ao_registro(sessao):
     assert resposta.status_code == 200
     assert 'class="faixa-pontos-atencao ponto-atencao"' in resposta.text
     assert f'/registros/{rid}?conta_id=CONTA-G1#pontos-de-atencao' in unescape(resposta.text)
-    assert '1 ponto de atenção' in resposta.text
+    assert '<span class="selo-contagem-pontos selo-contagem-atencao">1 de atenção</span>' in resposta.text
+    assert 'selo-contagem-prioritaria' not in resposta.text
+    assert re.search(r'<p><strong>Registro:</strong>[^<]+</p>\s*<p><strong>Servidor em sessão:</strong>', resposta.text)
     assert resposta.text.index('faixa-pontos-atencao') < resposta.text.index('regua-navegacao-blocos')
 
 def test_registro_mostra_rotulos_curtos_links_separados_e_diagrama_recolhido(sessao):
@@ -90,6 +95,7 @@ def test_registro_mostra_rotulos_curtos_links_separados_e_diagrama_recolhido(ses
     resposta = cliente.get(f'/registros/{rid}', params={'conta_id': 'CONTA-G1'})
 
     assert resposta.status_code == 200
+    assert re.search(r'<p><strong>Servidor em sessão:</strong>.*?</p>\s*<p><strong>Secretaria responsável:</strong>', resposta.text, re.S)
     assert '(dados de saúde; deficiência ou TEA)' in resposta.text
     assert re.search(r'data-cartilha-chave="CART-07".*?</li>\s*<li><a[^>]+data-cartilha-chave="CART-24"',
                      resposta.text, re.S)
