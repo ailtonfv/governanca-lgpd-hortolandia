@@ -38,6 +38,7 @@ A regra central é **"ninguém valida o próprio trabalho"**. A aceitação do r
   - o acesso Wi-Fi da TI.
 
   O inventário descreve o tratamento, não as pessoas atendidas: **nenhum dado de cidadão entra no sistema**. A carga é feita por `scripts/carga_inventario.py`, que só aceita base vazia.
+- **Seletor demonstrativo de servidor:** exibe papéis e números dos Registros para orientar o passeio. É exclusivo da demonstração e será removido quando houver login real.
 - **Não autorizado para uso em produção.** A implantação cabe à TI, após o recebimento.
 
 ## Branches

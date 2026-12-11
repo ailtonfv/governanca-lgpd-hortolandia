@@ -87,6 +87,7 @@
       <a class="botao-link" href="{{ url_for('painel_dpo') }}?conta_id={{ conta_id|urlencode }}">Abrir painel do DPO</a>
       {% endif %}
     </div>
+    {# Recurso exclusivo da demonstração: remover esta troca de identidade quando houver login real. #}
     <section class="identidade-demonstrativa">
       <h3 id="escolher-servidor">Trocar servidor{{ '' if dados_reais_demonstracao() else ' fictício' }}</h3>
       {% if request.query_params.get("troca") == "1" %}<p class="mensagem mensagem-sucesso" role="status">Agora você está como: {{ dict(usuarios_demonstracao).get(conta_id) }}</p>{% endif %}
@@ -97,7 +98,7 @@
           <option value="{{ id }}" {% if conta_id == id %}selected{% endif %}>{{ nome }}</option>
           {% endfor %}
         </select> <button class="botao-primario" type="submit">Entrar como este servidor</button>
-        <p class="ajuda">Este ambiente de demonstração não solicita senha. A troca de servidor{{ '' if dados_reais_demonstracao() else ' fictício' }} é exclusiva da demonstração. Ao voltar a uma aba antiga, confira o servidor em sessão.</p>
+        <p class="ajuda">Este ambiente de demonstração não solicita senha. A troca de servidor{{ '' if dados_reais_demonstracao() else ' fictício' }} e a indicação dos Registros são exclusivas da demonstração e serão removidas quando houver login real. Ao voltar a uma aba antiga, confira o servidor em sessão.</p>
 
       </form>
     </section>

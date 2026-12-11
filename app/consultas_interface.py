@@ -573,6 +573,7 @@ def _identidade(sessao, conta_id, *, vinculos_vigentes=False):
 
 
 def usuarios_demonstracao(sessao, conta_atual):
+    """Opções enriquecidas para o passeio da demonstração; remover no login real."""
     from app.modelos import Conta, Designacao, Pessoa, Unidade
     from app.fila_form2 import agora
     from sqlalchemy import or_, select
@@ -601,13 +602,20 @@ def usuarios_demonstracao(sessao, conta_atual):
     for conta, pessoa in sessao.execute(consulta_contas.order_by(Pessoa.matricula, Conta.id)):
         if pessoa.id=='PESSOA-DEMO34-PREF':continue
         if pessoa.id not in usuarios or conta.id == conta_atual:
-            funcoes = ", ".join(sorted(papeis.get(pessoa.id, ()))) or "sem papel institucional vigente"
+            funcoes = " · ".join(sorted(papeis.get(pessoa.id, ()))) or "sem papel institucional vigente"
+            identidade = _identidade(sessao, conta.id, vinculos_vigentes=True)
+            ids_visiveis = _ids_visiveis(sessao, identidade) if identidade else set()
+            codigos = sessao.scalars(
+                select(Registro.codigo_lgpd)
+                .where(Registro.id.in_(ids_visiveis))
+                .order_by(Registro.codigo_lgpd)
+            ).all() if ids_visiveis else []
+            numeros = " · ".join(codigo.rsplit("-", 1)[-1] for codigo in codigos) or "sem Registro associado"
             if reais:
-                identidade = _identidade(sessao, conta.id, vinculos_vigentes=True)
                 secretarias = sorted({v['unidade'] for v in identidade['designacoes']})
-                usuarios[pessoa.id] = (conta.id, f"{identidade_demonstrativa(pessoa.nome)} — {pessoa.matricula} — {', '.join(secretarias)}")
+                usuarios[pessoa.id] = (conta.id, f"{identidade_demonstrativa(pessoa.nome)} — {pessoa.matricula} — {', '.join(secretarias)} — {funcoes} — {numeros}")
             else:
-                usuarios[pessoa.id] = (conta.id, f"{pessoa.matricula} · {pessoa.nome} — {funcoes}")
+                usuarios[pessoa.id] = (conta.id, f"{pessoa.matricula} · {pessoa.nome} — {funcoes} — {numeros}")
     return list(usuarios.values())
 
 
