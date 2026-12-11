@@ -235,7 +235,7 @@ legend { padding: 0 .4rem; color: var(--azul-escuro); font-weight: 800; }
 .leitura-cartilha img { max-width: 100%; height: auto; }
 .tabela-cartilha { max-width: 100%; overflow-x: auto; margin-block: 1rem; }
 .tabela-cartilha table { width: 100%; table-layout: auto; }
-.tabela-cartilha td { white-space: normal; vertical-align: top; padding: .65rem; }
+.tabela-cartilha td { min-width: 9rem; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; vertical-align: top; padding: .65rem; }
 .tabela-cartilha:focus-visible { outline: .2rem solid var(--azul); outline-offset: .12rem; }
 .referencia-cartilha-form1 { color: #526475; font-size: .85rem; }
 .rodape-formulario { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.4rem; }
