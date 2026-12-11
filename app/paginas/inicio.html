@@ -105,7 +105,8 @@
           <p class="unidade-registro"><strong>Secretaria:</strong> {{ registro.unidade }}</p>
           {% with pontos_de_risco=registro.pontos_de_risco %}{% include "_faixa_pontos_atencao.html" %}{% endwith %}
           {% if instrumento == 'form2' or (not instrumento and registro.etapa_atual.form != 1) %}{% with etapa=registro.etapa_atual %}{% include '_etapa_registro.html' %}{% endwith %}{% else %}
-          <p><strong>Etapa atual:</strong> FORM 1 — {{ registro.fluxo_conferencia.estado|lower }}, desde {{ (registro.fluxo_conferencia.desde|data_local)[:10] }} · <strong>Responsável:</strong> {{ registro.fluxo_conferencia.arp }}</p>
+          <p><strong>Etapa atual:</strong> FORM 1 — {{ registro.fluxo_conferencia.estado|lower }}, desde {{ (registro.fluxo_conferencia.desde|data_local)[:10] }}</p>
+          <p><strong>Responsável pela próxima etapa:</strong> {{ registro.fluxo_conferencia.arp }}</p>
           {% endif %}
           {% if instrumento %}<p><strong>APA responsável:</strong> {{ registro.fluxo_conferencia.apa }}</p>{% endif %}
           {% if instrumento == 'form2' %}
