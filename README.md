@@ -1,6 +1,6 @@
 # ZeloDados — Sistema Municipal de Governança e Proteção de Dados
 
-Prova de conceito da Prefeitura de Hortolândia, desenvolvida pela Secretaria de Planejamento Urbano e Gestão Estratégica. É uma proposta do Encarregado de Dados, para avaliação da Secretaria de T.I.
+Prova de conceito da Prefeitura de Hortolândia, desenvolvida pela Secretaria de Planejamento Urbano e Gestão Estratégica. É uma proposta do Encarregado de Dados, para avaliação da T.I.
 
 > **Regra dos dados deste repositório.** Aqui ficam só o código, os testes com dados sintéticos e a documentação pública. Nunca entram CPF, senhas, matrículas, nomes de munícipes, a planilha do Inventário de Dados, os catálogos privados, a Cartilha em Word ou o Documento-Mestre. Esses materiais formam o **pacote restrito**, mantido fora do Git.
 
@@ -47,7 +47,7 @@ A regra central é **"ninguém valida o próprio trabalho"**. A aceitação do r
 - **Pontos de atenção:** orientações no Registro sobre dados declarados e perguntas sem resposta no FORM 1.
   - Quadros por nível no Registro e na conferência do APA, e faixas no Painel e no FORM 1.
 - **Cartilha LGPD REV30.26:** cada bloco abre o tópico correspondente da Cartilha. São 54 associações conferidas.
-- **Testes:** 1.447 casos, 1.444 aprovados, 1 falha na comparação do histórico da triagem do FORM 3, 0 erros, 1 ignorado e 1 xfail em 10/12/2026, na branch `lote-20-carga-form1`.
+- **Testes:** [BATERIA: a preencher por Ailton]
   - Para reproduzir a bateria, são necessários os catálogos privados do pacote restrito, indicados pelas variáveis de ambiente descritas em [Instalação e execução](docs/operacao/INSTALACAO.md).
 - **Base da demonstração:** 11 casos reais do Inventário de Dados:
   - 10 casos respondidos pelas Secretarias;
@@ -60,15 +60,17 @@ A regra central é **"ninguém valida o próprio trabalho"**. A aceitação do r
 ## Branches
 
 - `main` está em `ec9a703`.
-- A versão da vistoria está na branch `lote-20-carga-form1`. As branches `lote-16-pente-fino` a `lote-19-preparo-carga` registram etapas anteriores.
+- A versão de avaliação da T.I. está na branch `lote-20-carga-form1`. Esta referência muda quando a branch for incorporada à `main`. As branches `lote-16-pente-fino` a `lote-19-preparo-carga` registram etapas anteriores.
 
 ## Documentos de arquitetura
 
-Os SADs 00 a 09 serão publicados depois de revisão. Hoje só o SAD 10 está no repositório.
+O SAD 10 (REV17) está em [docs/arquitetura/sad/](docs/arquitetura/sad/). Os SADs 00 a 09 e o ADR 000 ficam fora do Git até a seleção das revisões e a revisão para publicação.
 
 ## Como instalar e testar
 
 Ver [Instalação e execução](docs/operacao/INSTALACAO.md) e [Estratégia de testes](docs/contexto/testing.md).
+
+A máquina virtual de testes da T.I. é instalada seguindo o `INSTALACAO_UBUNTU.md`, que acompanha o pacote entregue por meio institucional.
 
 ## Histórico
 
