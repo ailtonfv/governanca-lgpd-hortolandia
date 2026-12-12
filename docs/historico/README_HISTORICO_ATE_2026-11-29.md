@@ -1885,7 +1885,7 @@ Os SADs numerados e a Cartilha LGPD continuam como fontes oficiais no pacote ins
 
 ## Autoria
 
-Elaboração: **Ailton Vendramini** — Encarregado de Dados da Prefeitura Municipal de Hortolândia (Decreto Municipal nº 5.200/2023).
+Elaboração: **Encarregado de Dados da Prefeitura Municipal de Hortolândia** (Decreto Municipal nº 5.200/2023).
 
 ## FORM 2 REV21.2 na demonstração local
 
