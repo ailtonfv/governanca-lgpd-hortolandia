@@ -4,6 +4,22 @@ Prova de conceito da Prefeitura de Hortolândia, desenvolvida pela Secretaria de
 
 > **Regra dos dados deste repositório.** Aqui ficam só o código, os testes com dados sintéticos e a documentação pública. Nunca entram CPF, senhas, matrículas, nomes de munícipes, a planilha do Inventário de Dados, os catálogos privados, a Cartilha em Word ou o Documento-Mestre. Esses materiais formam o **pacote restrito**, mantido fora do Git.
 
+## Como o ZeloDados foi construído
+
+```mermaid
+flowchart LR
+    A["Cartilha LGPD<br/>o que o servidor precisa saber"] --> B["SADs<br/>as decisões, registradas"]
+    B --> C["README.md<br/>como o sistema funciona"]
+    C --> D["PoC ampliada<br/>11 casos reais das Secretarias"]
+```
+
+### Por que nessa ordem
+- **A regra vem antes do sistema.** A Cartilha define o que o servidor deve fazer. O sistema só conduz o servidor por esse caminho e cita a Cartilha por tópicos.
+- **Cada decisão fica registrada.** Os SADs mostram o que se decidiu e por quê. Quem assumir o sistema não depende de quem o escreveu.
+- **A documentação independe da tecnologia.** Com Cartilha, SADs e README, o sistema pode ser refeito em outra linguagem ou plataforma, se a T.I. preferir.
+- **A prova é com casos reais.** A PoC foi testada com os 11 Registros enviados pelas Secretarias, não com exemplos inventados.
+- **Ela serve como evidência.** Perante a ANPD, o caminho documentado mostra como o Município organizou a sua governança de dados.
+
 ## Para que serve
 
 A Prefeitura trata dados pessoais em serviços, processos e atividades de todas as Secretarias. A LGPD exige saber:
