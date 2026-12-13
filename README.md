@@ -55,7 +55,7 @@ A regra central é **"ninguém valida o próprio trabalho"**. A aceitação do r
 
 ## Documentos de arquitetura
 
-O SAD 10 (REV17) está em [docs/arquitetura/sad/](docs/arquitetura/sad/). Os SADs 00 a 09 e o ADR 000 ficam fora do Git até a seleção das revisões e a revisão para publicação.
+Em [docs/arquitetura/sad/](docs/arquitetura/sad/) estão os originais de outubro de 2026: o ADR 000, que ocupa o lugar do SAD 00, e os SADs 01–06 e 08–09. A [nota de atualização](docs/arquitetura/sad/NOTA_DE_ATUALIZACAO_2026-12.md) registra o que mudou depois e indica o [SAD 10 (REV17)](docs/arquitetura/sad/SAD_10_DECISOES_DE_ARQUITETURA_REV17.md) como referência das decisões posteriores. O SAD 07 (Relatórios e Dashboards) não está incluído.
 
 ## Como instalar e testar
 
