@@ -112,6 +112,13 @@ O repositório `ailtonfv/governanca-lgpd-hortolandia` deverá reunir progressiva
 - Distinguir implementação, testes, homologação humana e publicação. A implantação institucional em produção depende de decisão própria.
 - Preservar o vínculo dos quatro instrumentos ao mesmo Registro LGPD.
 
+## Fechamento de todo lote
+
+1. Conferir o README: situação, data, links internos e números de testes (só números medidos, com a data).
+2. Varredura dos commits novos desde o último push: nome ou matrícula de servidor, CPF, telefone, e-mail pessoal, senha, `.env`, link de acesso real, planilha do Inventário, contexto dos casos, catálogo privado, Cartilha em Word, Documento-Mestre, cópia de banco. O nome do Encarregado de Dados pode aparecer (art. 41 da LGPD).
+3. Varredura limpa: merge da branch do lote em `main` e `git push` da branch e da `main`. Achado na varredura: não enviar nada e relatar a Ailton.
+4. Nunca rebase, force push ou reescrita de histórico.
+
 ## Ao alterar código
 
 - Antes de modificar, identificar o requisito funcional, inspecionar a implementação existente, determinar a causa do problema e propor a menor correção necessária, com testes e critérios objetivos de aceite. Preservar contratos, dados históricos e permissões.
