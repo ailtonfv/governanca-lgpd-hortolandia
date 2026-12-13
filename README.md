@@ -41,32 +41,25 @@ O sistema reúne esse trabalho num **Registro LGPD** para cada serviço, process
 
 A regra central é **"ninguém valida o próprio trabalho"**. A aceitação do risco cabe ao Secretário até a faixa Alto e ao Prefeito na faixa Crítico.
 
-## Situação em 10/12/2026
+## Situação em 13/12/2026
 
-- **Os quatro FORMs e o dashboard** funcionam em demonstração.
-- **Pontos de atenção:** orientações no Registro sobre dados declarados e perguntas sem resposta no FORM 1.
-  - Quadros por nível no Registro e na conferência do APA, e faixas no Painel e no FORM 1.
-- **Cartilha LGPD REV30.26:** cada bloco abre o tópico correspondente da Cartilha. São 54 associações conferidas.
-- **Testes:** [BATERIA: a preencher por Ailton]
-  - Para reproduzir a bateria, são necessários os catálogos privados do pacote restrito, indicados pelas variáveis de ambiente descritas em [Instalação e execução](docs/operacao/INSTALACAO.md).
-- **Base da demonstração:** 11 casos reais do Inventário de Dados:
-  - 10 casos respondidos pelas Secretarias;
-  - o acesso Wi-Fi da TI.
-
-  O inventário descreve o tratamento, não as pessoas atendidas: **nenhum dado de cidadão entra no sistema**. A carga é feita por `scripts/carga_inventario.py`, que só aceita base vazia.
-- **Seletor demonstrativo de servidor:** exibe papéis e números dos Registros para orientar o passeio. É exclusivo da demonstração e será removido quando houver login real.
-- **Não autorizado para uso em produção.** A implantação cabe à TI, após o recebimento.
+- O ZeloDados foi apresentado à T.I. em 09/12/2026, com os 11 Registros reais enviados pelas Secretarias.
+- A T.I. vai testá-lo numa máquina virtual, a partir de janeiro de 2027.
+- Até o fim de 2026 entram os "Pontos de atenção" no relatório do servidor e o aviso no painel e no topo do FORM 1.
+- Os dados reais da demonstração ficam fora do Git. O repositório guarda código, testes com dados sintéticos e documentação.
 
 ## Branches
 
-- `main` está em `ec9a703`.
-- A versão de avaliação da T.I. está na branch `lote-20-carga-form1`. Esta referência muda quando a branch for incorporada à `main`. As branches `lote-16-pente-fino` a `lote-19-preparo-carga` registram etapas anteriores.
+- A branch `main` é a referência publicada na página inicial do repositório.
+- A branch `lote-20-carga-form1` registra a preparação para a avaliação da T.I. As branches `lote-16-pente-fino` a `lote-19-preparo-carga` registram etapas anteriores.
 
 ## Documentos de arquitetura
 
 O SAD 10 (REV17) está em [docs/arquitetura/sad/](docs/arquitetura/sad/). Os SADs 00 a 09 e o ADR 000 ficam fora do Git até a seleção das revisões e a revisão para publicação.
 
 ## Como instalar e testar
+
+- **Testes:** 1.447 casos, 1.444 aprovados, 1 falha na comparação do histórico da triagem do FORM 3, 0 erros, 1 ignorado e 1 xfail em 10/12/2026, na branch `lote-20-carga-form1`. A ordenação do teste que falhou foi corrigida em `bfe5e97` e passou em 20 execuções direcionadas. A bateria completa ainda precisa ser reexecutada após a correção.
 
 Ver [Instalação e execução](docs/operacao/INSTALACAO.md) e [Estratégia de testes](docs/contexto/testing.md).
 
