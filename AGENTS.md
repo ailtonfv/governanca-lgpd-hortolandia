@@ -115,7 +115,7 @@ O repositório `ailtonfv/governanca-lgpd-hortolandia` deverá reunir progressiva
 ## Fechamento de todo lote
 
 1. Conferir o README: situação, data, links internos e números de testes (só números medidos, com a data).
-2. Varredura dos commits novos desde o último push: nome ou matrícula de servidor, CPF, telefone, e-mail pessoal, senha, `.env`, link de acesso real, planilha do Inventário, contexto dos casos, catálogo privado, Cartilha em Word, Documento-Mestre, cópia de banco. O nome do Encarregado de Dados pode aparecer (art. 41 da LGPD).
+2. Varredura dos commits novos desde o último push: nome ou matrícula de servidor, CPF, telefone, e-mail pessoal, senha, `.env`, link de acesso real, planilha do Inventário, contexto dos casos, catálogo privado, revisões antigas da Cartilha (só a revisão em `docs/cartilha/` pode estar no Git), Documento-Mestre, cópia de banco. O nome do Encarregado de Dados pode aparecer (art. 41 da LGPD).
 3. Varredura limpa: merge da branch do lote em `main` e `git push` da branch e da `main`. Achado na varredura: não enviar nada e relatar a Ailton.
 4. Nunca rebase, force push ou reescrita de histórico.
 
