@@ -2,7 +2,7 @@
 
 Prova de conceito da Prefeitura de Hortolândia, desenvolvida pela Secretaria de Planejamento Urbano e Gestão Estratégica. É uma proposta do Encarregado de Dados, para avaliação da T.I.
 
-> **Regra dos dados deste repositório.** Aqui ficam só o código, os testes com dados sintéticos e a documentação pública. Nunca entram CPF, senhas, matrículas, nomes de munícipes, a planilha do Inventário de Dados, os catálogos privados, a Cartilha em Word ou o Documento-Mestre. Esses materiais formam o **pacote restrito**, mantido fora do Git.
+> **Regra dos dados deste repositório.** Aqui ficam só o código, os testes com dados sintéticos e a documentação pública. Nunca entram CPF, senhas, matrículas, nomes de munícipes, a planilha do Inventário de Dados, os catálogos privados, a Cartilha em Word e as revisões restritas da Cartilha, ou o Documento-Mestre. Esses materiais formam o **pacote restrito**, mantido fora do Git.
 
 ## Como o ZeloDados foi construído
 
@@ -19,6 +19,10 @@ flowchart LR
 - **A documentação independe da tecnologia.** Com Cartilha, SADs e README, o sistema pode ser refeito em outra linguagem ou plataforma, se a T.I. preferir.
 - **A prova é com casos reais.** A PoC foi testada com os 11 Registros enviados pelas Secretarias, não com exemplos inventados.
 - **Ela serve como evidência.** Perante a ANPD, o caminho documentado mostra como o Município organizou a sua governança de dados.
+
+## Cartilha LGPD
+
+A [Cartilha LGPD REV30.27 (versão em aprovação)](docs/cartilha/LEIA-ME.md) está em `docs/cartilha/`. A REV30.26 segue no pacote entregue à T.I. e é a revisão consultada pelo sistema.
 
 ## Para que serve
 
