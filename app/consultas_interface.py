@@ -927,10 +927,17 @@ def carregar_painel(sessao, conta_id, *, secretaria_id=None):
     for resumo in registros:
         fluxo = resumo["fluxo_conferencia"]
         resumo['etapa_atual'] = etapa_atual(sessao, sessao.get(Registro, resumo['id']), conta_id, fluxo)
-        # O Registro usa a mesma projeção para identificar o APA habilitado a conferir.
-        resumo["responsavel_proxima_etapa"] = (
-            fluxo["responsavel"] if fluxo["atual"] == "conferir" else fluxo["arp"]
+        confirmacao_vigente = fluxo["atual"] == "confirmar" and (
+            fluxo["versao_atual"] is None or fluxo["versao_atual"] <= fluxo["versao"]
         )
+        resumo["confirmacao_form1_em"] = fluxo["decidida_em"] if confirmacao_vigente else None
+        if confirmacao_vigente:
+            resumo["responsavel_proxima_etapa"] = None
+        else:
+            # O Registro usa a mesma projeção para identificar o APA habilitado a conferir.
+            resumo["responsavel_proxima_etapa"] = (
+                fluxo["responsavel"] if fluxo["atual"] == "conferir" else fluxo["arp"]
+            )
     pode_criar_registro = bool(unidades_apa) if secretaria_id is None else secretaria_id in unidades_apa
     return {
         "identidade": identidade,

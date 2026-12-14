@@ -106,9 +106,13 @@
           {% with pontos_de_risco=registro.pontos_de_risco %}{% include "_faixa_pontos_atencao.html" %}{% endwith %}
           {% if instrumento == 'form2' or (not instrumento and registro.etapa_atual.form != 1) %}{% with etapa=registro.etapa_atual %}{% include '_etapa_registro.html' %}{% endwith %}{% else %}
           <p><strong>Etapa atual:</strong> FORM 1 — {{ registro.fluxo_conferencia.estado|lower }}, desde {{ (registro.fluxo_conferencia.desde|data_local)[:10] }}</p>
+          {% if registro.confirmacao_form1_em %}
+          <p>Confirmado em {{ (registro.confirmacao_form1_em|data_local)[:10] }}</p>
+          {% elif registro.responsavel_proxima_etapa %}
           <p><strong>Responsável pela próxima etapa:</strong> {{ registro.responsavel_proxima_etapa }}</p>
           {% endif %}
-          {% if instrumento %}<p><strong>APA responsável:</strong> {{ registro.fluxo_conferencia.apa }}</p>{% endif %}
+          {% endif %}
+          {% if instrumento == 'form2' or (instrumento and registro.responsavel_proxima_etapa) %}<p><strong>APA responsável:</strong> {{ registro.fluxo_conferencia.apa }}</p>{% endif %}
           {% if instrumento == 'form2' %}
           {% set acesso = registro.navegacao_form2 %}
           <p><strong>Situação da preparação:</strong> {% if acesso.preparacao_id %}{{ situacao_preparacao(acesso.resumo.trabalhada if acesso.resumo is mapping else none) }}.{% else %}Ainda sem designação.{% endif %}</p>

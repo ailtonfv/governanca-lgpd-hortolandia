@@ -1,12 +1,14 @@
 """Incremento 8AG — confirmação preparatória da conferência interna (AAA)."""
 
 import threading
+from datetime import timedelta
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, inspect, select
 from sqlalchemy.orm import Session
 
+from app.apresentacao_form2 import data_local
 from app.banco import motor
 from app.conferencia_interna_form1_integral import (
     confirmar_conferencia_interna_form1_integral,
@@ -33,7 +35,7 @@ from testes.test_devolucao_reapresentacao_form1_integral_8af import (
 
 
 def _confirmar(
-    sessao, registro, *, comando="8AG-CONF", conta="CONTA-A1", versao=1,
+    sessao, registro, *, comando="8AG-CONF", conta="CONTA-A1", versao=1, momento=None,
 ):
     resultado = confirmar_conferencia_interna_form1_integral(
         sessao,
@@ -41,6 +43,7 @@ def _confirmar(
         conta_id=conta,
         registro_id=registro["registro_id"],
         versao_lida=versao,
+        momento=momento,
     )
     sessao.commit()
     return resultado
@@ -114,6 +117,52 @@ def test_confirmacao_remove_providencia_e_permanece_consultavel(sessao):
     assert integral["confirmacao_interna"]["snapshot_id"] == s2["snapshot_id"]
     assert integral["pode_solicitar_conferencia"] is False
     assert integral["proxima_providencia"]["tipo"] == "conferencia_confirmada"
+
+
+def test_cartao_do_form1_confirmado_mostra_data_sem_responsavel(sessao):
+    registro = _preparar(sessao, "8AG-CARTAO-CONFIRMADO")
+    assert _solicitar(sessao, registro)["permitido"]
+    registro_id = registro["registro_id"]
+    pendente = sessao.get(ConferenciaInternaForm1Integral, registro_id)
+    confirmada_em = pendente.solicitada_em + timedelta(days=1)
+    assert _confirmar(sessao, registro, momento=confirmada_em)["permitido"]
+
+    cliente = TestClient(app)
+    data = data_local(confirmada_em)[:10]
+    painel = cliente.get("/painel", params={"conta_id": "CONTA-A1", "instrumento": "form1"})
+    assert painel.status_code == 200
+    cartao = painel.text.split(f'id="cartao-registro-{registro_id}"', 1)[1].split("</article>", 1)[0]
+    assert f"<p>Confirmado em {data}</p>" in cartao
+    assert "Responsável pela próxima etapa:" not in cartao
+    assert "APA responsável:" not in cartao
+    assert "MAT-FICT-0007" not in cartao
+
+    painel_geral = cliente.get("/", params={"conta_id": "CONTA-A1"})
+    assert painel_geral.status_code == 200
+    cartao_geral = painel_geral.text.split(f'id="cartao-registro-{registro_id}"', 1)[1].split("</article>", 1)[0]
+    assert "Etapa atual:</strong> FORM 2" in cartao_geral
+    assert "Responsável pela próxima etapa:</strong> Gestor da fila (APA)" in cartao_geral
+
+    detalhe = cliente.get(f"/registros/{registro_id}", params={"conta_id": "CONTA-A1"})
+    assert detalhe.status_code == 200
+    assert "Conferência interna confirmada." in detalhe.text
+    assert f"Confirmada em {data}" in detalhe.text
+
+
+def test_cartao_mostra_arp_quando_ha_rascunho_posterior_a_confirmacao(sessao):
+    registro = _preparar(sessao, "8AG-CARTAO-NOVA-VERSAO")
+    assert _solicitar(sessao, registro)["permitido"]
+    registro_id = registro["registro_id"]
+    versao_apresentada = sessao.get(ConferenciaInternaForm1Integral, registro_id).versao_rascunho
+    assert _confirmar(sessao, registro)["permitido"]
+    ajuste = _salvar_ajuste(sessao, registro)
+    assert ajuste["permitido"] and ajuste["versao_rascunho"] > versao_apresentada
+
+    painel = TestClient(app).get("/painel", params={"conta_id": "CONTA-G1", "instrumento": "form1"})
+    assert painel.status_code == 200
+    cartao = painel.text.split(f'id="cartao-registro-{registro_id}"', 1)[1].split("</article>", 1)[0]
+    assert "Responsável pela próxima etapa:</strong> MAT-FICT-0007 — Servidor Épsilon (fictício) (ARP)" in cartao
+    assert "<p>Confirmado em " not in cartao
 
 
 def test_nega_usuario_nao_autorizado_versao_antiga_e_decisao_repetida(sessao):
