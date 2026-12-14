@@ -175,6 +175,22 @@ def test_apa_recebe_providencia_e_consulta_snapshot_imutavel(sessao):
     )) == 1
 
 
+def test_painel_e_registro_mostram_apa_responsavel_pela_conferencia(sessao):
+    registro = _preparar(sessao, "8AC-RESPONSAVEL")
+    assert _solicitar(sessao, registro)["permitido"]
+
+    cliente = TestClient(app)
+    painel = cliente.get("/", params={"conta_id": "CONTA-A1"})
+    detalhe = cliente.get(f"/registros/{registro['registro_id']}", params={"conta_id": "CONTA-A1"})
+    responsavel = (
+        "<p><strong>Responsável pela próxima etapa:</strong> "
+        "MAT-FICT-0001 — Servidor Alfa (fictício) (APA)</p>"
+    )
+    assert painel.status_code == detalhe.status_code == 200
+    assert responsavel in painel.text
+    assert responsavel in detalhe.text
+
+
 def test_apresentacao_do_apa_arp_nao_abre_conferencia_para_si(sessao):
     registro = _preparar(
         sessao, "8AC-MESMA-PESSOA", arp="PESSOA-A", conta_arp="CONTA-A1"

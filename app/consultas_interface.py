@@ -913,15 +913,8 @@ def carregar_painel(sessao, conta_id, *, secretaria_id=None):
         conferencia = sessao.get(ConferenciaInternaForm1Integral, registro_id)
         confirmacao = _confirmacao_para_interface(sessao, registro_id)
         resumo["pontos_de_risco"] = contagem_pontos_de_risco(rascunho.conteudo) if rascunho else None
-        resumo["responsavel_proxima_etapa"] = None
         if conferencia is not None:
             resumo["situacao_form1_integral"] = resumo["fluxo_conferencia"]["estado"]
-            conferente_id = conferente_da_apresentacao(sessao, sessao.get(Registro, registro_id), conferencia)
-            pessoa = sessao.get(Pessoa, conferente_id) if conferente_id else None
-            resumo["responsavel_proxima_etapa"] = (
-                f"{pessoa.matricula} · {rotulo_interface(pessoa.nome)} (APA)"
-                if pessoa else AGUARDANDO_CONFERENTE
-            )
         elif confirmacao is not None:
             resumo["situacao_form1_integral"] = "Conferência interna confirmada"
         elif resumo["fluxo_conferencia"]["iniciado_pelo_servidor"]:
@@ -930,17 +923,14 @@ def carregar_painel(sessao, conta_id, *, secretaria_id=None):
             resumo["situacao_form1_integral"] = "Não iniciado"
         else:
             resumo["situacao_form1_integral"] = "Aguardando definição do ARP"
-
-        if atribuicao is not None and resumo["responsavel_proxima_etapa"] is None:
-            arp_atual = sessao.get(Pessoa, atribuicao.arp_atual_id)
-            if arp_atual is not None:
-                resumo["responsavel_proxima_etapa"] = (
-                    f"{arp_atual.matricula} · {rotulo_interface(arp_atual.nome)} (ARP)"
-                )
     from app.etapa_registro import etapa_atual
     for resumo in registros:
-        resumo['etapa_atual'] = etapa_atual(sessao, sessao.get(Registro, resumo['id']), conta_id, resumo['fluxo_conferencia'])
-        resumo['responsavel_proxima_etapa'] = resumo['etapa_atual']['responsavel']
+        fluxo = resumo["fluxo_conferencia"]
+        resumo['etapa_atual'] = etapa_atual(sessao, sessao.get(Registro, resumo['id']), conta_id, fluxo)
+        # O Registro usa a mesma projeção para identificar o APA habilitado a conferir.
+        resumo["responsavel_proxima_etapa"] = (
+            fluxo["responsavel"] if fluxo["atual"] == "conferir" else fluxo["arp"]
+        )
     pode_criar_registro = bool(unidades_apa) if secretaria_id is None else secretaria_id in unidades_apa
     return {
         "identidade": identidade,
