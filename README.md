@@ -63,7 +63,7 @@ Em [docs/arquitetura/sad/](docs/arquitetura/sad/) estão os originais de outubro
 
 ## Como instalar e testar
 
-- **Testes:** 1.447 casos, 1.444 aprovados, 1 falha na comparação do histórico da triagem do FORM 3, 0 erros, 1 ignorado e 1 xfail em 10/12/2026, na branch `lote-20-carga-form1`. A ordenação do teste que falhou foi corrigida em `bfe5e97` e passou em 20 execuções direcionadas. A bateria completa ainda precisa ser reexecutada após a correção.
+- **Testes:** 1.435 testes, 1.430 aprovados, 3 falhas, 0 erros, 1 ignorado e 1 xfail em 14/12/2026, no commit `77fbc8c`. Subtestes aprovados: 12.
 
 Ver [Instalação e execução](docs/operacao/INSTALACAO.md) e [Estratégia de testes](docs/contexto/testing.md).
 
