@@ -63,7 +63,7 @@ Em [docs/arquitetura/sad/](docs/arquitetura/sad/) estão os originais de outubro
 
 ## Como instalar e testar
 
-- **Testes:** 1.435 testes, 1.430 aprovados, 3 falhas, 0 erros, 1 ignorado e 1 xfail em 14/12/2026, no commit `77fbc8c`. Subtestes aprovados: 12.
+- **Testes:** 1.435 testes, 1.430 aprovados, 3 falhas, 0 erros, 1 ignorado e 1 xfail em 14/12/2026, no commit `77fbc8c`. Subtestes aprovados: 12. As 3 falhas vinham de testes presos a um rótulo de tela alterado no Lote 20V; um deles revelou que, na conferência interna, o cartão indicava o ARP em vez do APA. O cartão foi corrigido e os testes passam (`3a222b0`).
 
 Ver [Instalação e execução](docs/operacao/INSTALACAO.md) e [Estratégia de testes](docs/contexto/testing.md).
 
