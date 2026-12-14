@@ -22,7 +22,7 @@ flowchart LR
 
 ## Cartilha LGPD
 
-A [Cartilha LGPD REV30.27 (versão em aprovação)](docs/cartilha/LEIA-ME.md) está em `docs/cartilha/`. A REV30.26 segue no pacote entregue à T.I. e é a revisão consultada pelo sistema.
+A [Cartilha LGPD REV30.28 (versão em aprovação)](docs/cartilha/LEIA-ME.md) está em `docs/cartilha/`. A REV30.26 segue no pacote entregue à T.I. e é a revisão consultada pelo sistema.
 
 ## Para que serve
 
