@@ -40,9 +40,7 @@ A triagem cobre os 48 casos que formavam a referência histórica da entrega. Os
 | `testes/test_p1_usabilidade_form1.py::test_avisos_sao_apresentados_separadamente_e_nao_impedem_salvar` | Avisos informativos e salvamento do FORM 1 | O aviso informativo passou a usar singular e plural na apresentação. O salvamento continua sendo exercitado. | **(a)** Teste atualizado. | — |
 | `testes/test_painel_arp_incremento_8n.py::test_arp_sem_rascunho_recebe_acao_para_iniciar_form1` | Ação de início para ARP sem rascunho | O cartão passou a exibir etapa atual, resumo dos blocos e ação de iniciar. | **(a)** Teste atualizado. | — |
 | `testes/test_painel_arp_incremento_8n.py::test_cartoes_atribuem_acoes_corretas_a_alfa_e_epsilon` | Cartões e ações por papel | A contagem acessível de providências passou a usar flexão normal de número. | **(a)** Teste atualizado. | — |
-| `testes/test_painel_arp_incremento_8n.py::test_arp_com_rascunho_e_pendencias_recebe_proxima_providencia` | Retomada do rascunho do ARP | O cartão passou a apresentar a etapa atual e seu responsável, com estrutura nova. | **(a)** Teste atualizado. | — |
 | `testes/test_painel_arp_incremento_8n.py::test_arp_sem_resposta_obrigatoria_pendente_e_encaminhado_a_pre_validacao` | Rascunho após confirmação do APA | O painel passou a mostrar blocos com respostas em lugar do aviso de campos obrigatórios completos. | **(a)** Teste atualizado. | — |
-| `testes/test_painel_lado_a_lado_incremento_8o.py::test_painel_reune_consulta_e_providencia_no_mesmo_cartao` | Consulta e providências no mesmo cartão | O cartão substituiu os rótulos antigos pela etapa atual compartilhada e pela contagem de blocos. | **(a)** Teste atualizado. | — |
 | `testes/test_painel_lado_a_lado_incremento_8o.py::test_arp_com_quatro_rascunhos_recebe_quatro_providencias_identificadas` | Quatro Registros pertencentes ao ARP | O rótulo acessível de conferências mudou e o cartão passou a apresentar a etapa e os blocos. | **(a)** Teste atualizado. | — |
 | `testes/test_painel_lado_a_lado_incremento_8o.py::test_agente_com_mapeamento_sem_providencia_mantem_consulta` | Consulta de Registro sem providência | O aviso global de ausência de conferência foi incorporado à contagem e aos cartões. | **(a)** Teste atualizado. | — |
 | `testes/test_painel_lado_a_lado_incremento_8o.py::test_contador_considera_registro_unico_quando_ha_varios_alertas` | Contagem de Registros com vários alertas | O indicador de providências mudou de texto; a regra de um cartão por Registro continua aplicável. | **(a)** Teste atualizado. | — |
@@ -54,6 +52,10 @@ A triagem cobre os 48 casos que formavam a referência histórica da entrega. Os
 | `testes/test_unidade_guarda_form2.py::test_unidade_isola_origens_e_reutiliza_anotacao` | Isolamento da origem e conservação da anotação no FORM 2 | A régua passou a ter uma classe adicional e o seletor literal do teste ficou desatualizado. | **(a)** Teste atualizado. | — |
 | `testes/test_unidade_guarda_form2.py::test_catalogo_local_indisponivel_preserva_preparacao[True]` | Preparação preservada quando catálogo local tem JSON inválido | O cabeçalho da régua tenta abrir o catálogo inválido e gera erro em vez de exibir a preparação. | **(b)** A régua usa a numeração dos blocos quando o catálogo é inválido ou está indisponível. | — |
 | `testes/test_usabilidade_consolidada_form1.py::test_javascript_navega_com_sessao_antiga_e_storage_indisponivel` | Navegação com sessão antiga e armazenamento indisponível | A navegação explícita agora aplica 24 px mais altura da barra. A retomada preserva o deslocamento salvo. | **(a)** Teste atualizado. | — |
+
+## Painel de Registros · 14/12/2026
+
+Três testes ainda esperavam o rótulo `Responsável:`, alterado no Lote 20V. O cenário de conferência também revelou que o cartão indicava o ARP para uma providência do APA. O cartão passou a indicar o APA conferente em `603595f`, e os três testes foram atualizados em `3a222b0`.
 
 ## Fechamento da integração da Cartilha
 
