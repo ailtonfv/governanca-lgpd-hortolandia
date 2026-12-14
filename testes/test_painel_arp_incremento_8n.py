@@ -149,7 +149,10 @@ def test_arp_com_rascunho_e_pendencias_recebe_proxima_providencia(sessao):
 
     # Assert
     assert pagina.status_code == 200
-    assert "Responsável:</strong>" in pagina.text
+    assert (
+        "Responsável pela próxima etapa:</strong> MAT-FICT-0007 — Servidor Épsilon (fictício) (ARP)"
+        in pagina.text
+    )
     assert registro["codigo_lgpd"] in pagina.text
     assert "Atividade tributária fictícia" in pagina.text
     assert "Etapa atual:</strong> FORM 1" in pagina.text

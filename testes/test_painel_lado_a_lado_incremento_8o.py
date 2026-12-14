@@ -65,7 +65,10 @@ def test_painel_reune_consulta_e_providencia_no_mesmo_cartao(sessao):
     assert registro["codigo_lgpd"] in pagina.text
     assert "Etapa atual:</strong> FORM 1" in pagina.text
     assert "Blocos:" in pagina.text
-    assert "Responsável:</strong>" in pagina.text
+    assert (
+        "Responsável pela próxima etapa:</strong> MAT-FICT-0007 — Servidor Épsilon (fictício) (ARP)"
+        in pagina.text
+    )
     assert (
         f'/registros/{registro["registro_id"]}?conta_id=CONTA-G1">'
         "Ver detalhes do Registro"
